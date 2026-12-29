@@ -14,7 +14,7 @@
 - Last finished step: 0 (setup)
 - What works now: `.venv`, git repo and config files. No app code yet
 - Next step: 1
-- Blocked by: `bge-m3` download still running on 2026-12-29 (slow connection). Check `ollama list`; if missing, run `ollama pull bge-m3`, it resumes
+- Blocked by: nothing
 
 ## My machine
 - Windows, PowerShell, 16 GB RAM, RTX 2060
@@ -91,7 +91,7 @@ tests/
 - Qdrant: this project uses the `qdrant` container (v1.18.3, `http://localhost:6333`). It was attached to no Docker network, so its ports were not reachable. Fixed with `docker network connect bridge qdrant` and a restart. Now answers on 6333.
 - It already holds collections `code-review` and `code-review-history`. Never touch them; create our own collection.
 - Deleted the unfinished July download on C:. It freed almost nothing (C: still under 1 GB free): the file showed 4.4 GB but was mostly empty space.
-- `bge-m3` is downloading to `D:\AI\models`.
+- `bge-m3` is installed in `D:\AI\models` and returns 1024-dimension vectors (tested).
 
 **Switching to the codeProvisioning project** (same ports, only one Qdrant at a time; its data is in Docker volumes on D:, not changed; switch not tested)
 - To it: `docker stop qdrant`, then in `D:\DevProjects\codeProvisioning`: `docker compose start`
