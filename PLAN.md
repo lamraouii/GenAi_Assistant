@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 2 (ingestion)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`)
-- Next step: 3
+- Last finished step: 3 (RAG answer)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know")
+- Next step: 4
 - Blocked by: nothing. Step 4 must deal with the chat model's tool-call problem (see Notes, steps 1 and 2)
 
 ## My machine
@@ -48,7 +48,7 @@ tests/
   Check: all three succeed.
 - [x] **2. Ingestion.** Load files from `data/docs`, split into chunks, embed, store in a new Qdrant collection with file name and page. Running it twice must not create duplicates.
   Check: the chunk count is the same after a second run.
-- [ ] **3. RAG answer.** Retrieve the closest chunks and answer only from them, citing file and page. Say "I don't know" when the documents don't contain the answer.
+- [x] **3. RAG answer.** Retrieve the closest chunks and answer only from them, citing file and page. Say "I don't know" when the documents don't contain the answer.
   Check: 3 questions with answers in the documents, 1 without.
 - [ ] **4. Agent.** LangGraph agent with tools: document search, calculator (no `eval`), list documents. Limit the number of loops.
   Check: logs show the right tool for each kind of question.
@@ -130,3 +130,18 @@ tests/
 - Similarity scores (4 test queries): best match was 0.60-0.67 for the 3 course questions, 0.40 for an unrelated one. Too few queries to fix a threshold.
 - Title-only slides are stored as very short chunks (6 under 50 characters) and can appear for unrelated questions.
 - Formulas in the PDFs are extracted as flat text (matrices and fractions lose their layout). Images are not read.
+
+### 2026-12-29, step 3
+**Run:** `.venv\Scripts\python -m app.retriever "question"`. Check: `.venv\Scripts\python -m scripts.check_rag`.
+
+**Results:** 6/6: 3 questions with an answer cited the expected page, 3 without were refused (one off-topic, two close to the course topics). In a repeat run, the model itself replied `NO_ANSWER` for all 3 refusals. 13 unit tests pass. 7.5 to 22.1 s per question. This is a small check, not an evaluation (step 8).
+
+**Decisions**
+- The model cites excerpt numbers and the code maps them to file and page, so a source cannot be invented. An answer without a valid citation becomes "I don't know".
+- No similarity threshold: the model decides if the excerpts contain the answer. Top 5 chunks, title-only chunks (under 50 characters) skipped.
+- Questions are embedded on the CPU (`EMBED_QUERY_ON_CPU`): same vectors (cosine 0.999999), and Qwen stays loaded on the GPU. Loading Qwen takes about 20 s. Ingestion still uses the GPU.
+
+**To watch**
+- RAM is tight: 0.4 to 1.6 GB free with both models loaded. If the PC slows down, close the browser or set `EMBED_QUERY_ON_CPU=false`.
+- Most of the time goes to the 7B chat model. Prompts were about 860 to 1240 tokens in the 3 refusals measured, well under the 4096 context.
+- The code checks that a citation exists, not that the cited page really supports the sentence. Step 8 (faithfulness) measures that.

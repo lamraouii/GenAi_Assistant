@@ -16,3 +16,5 @@ COLLECTION = os.getenv("COLLECTION", "genai_assistant_docs")
 DOCS_DIR = ROOT / os.getenv("DOCS_DIR", "data/docs")
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
+TOP_K = int(os.getenv("TOP_K", "5"))
+EMBED_QUERY_ON_CPU = os.getenv("EMBED_QUERY_ON_CPU", "true").lower() == "true"
