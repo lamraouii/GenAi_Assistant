@@ -1,0 +1,88 @@
+# PLAN.md: AI assistant with RAG and an agent
+
+## How to work (Claude Code: follow this every time)
+1. Read this whole file first, especially **Fin wslna** and **Notes**.
+2. Do **one step only**, the first unchecked one. Then stop and wait.
+3. Test the step for real. Tick it only if the check passes. Never invent results or numbers.
+4. Before your final answer, update **Fin wslna** and add useful comments under **Notes** (decisions, errors, fixes). A fresh session must be able to continue from this file alone.
+5. Commit locally after each step. Never push.
+6. End with: what was done, how I can test it, and 3 lines explaining the idea in simple words (I need to explain it in interviews).
+7. Keep answers short. Don't reread files you don't need.
+8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
+
+## Fin wslna (where we are)
+- Last finished step: 0 (setup)
+- What works now: `.venv`, git repo and config files. No app code yet
+- Next step: 1
+- Blocked by: the user must choose which Qdrant container to start (see Notes, 2026-12-29). `bge-m3` also has to be pulled
+
+## My machine
+- Windows, PowerShell, 16 GB RAM, RTX 2060
+- **C: is full.** Project, virtual environment, caches, models and Docker data must be on D:
+- Already installed: Python, Ollama with a Qwen model, Qdrant running in Docker
+
+## Goal
+A chat assistant that answers from my documents (PDF, TXT, MD, in French or English), shows its sources, and uses an agent to decide when to search or use a tool.
+
+## Stack and choices
+- Python, LangChain, LangGraph, Qdrant, Ollama, FastAPI, Streamlit, Docker, RAGAS
+- Chat model: the installed Qwen if it supports tool calling and runs well here. Otherwise propose a smaller one and ask.
+- Embeddings: `bge-m3` in Ollama
+- Model provider is chosen in `.env`. Build Ollama first; the API option comes in step 7.
+- Settings in `.env`; commit only `.env.example`
+- Check current library documentation before using an API, and pin versions in `requirements.txt`
+
+## Structure
+```
+app/   config.py, ingest.py, retriever.py, agent.py, api.py
+ui/    streamlit_app.py
+eval/  questions.jsonl, run_eval.py
+data/docs/   (not committed)
+tests/
+```
+
+## Steps
+- [x] **0. Setup.** Check Python version, `ollama list`, GPU memory, the Qdrant port, free space, and that Ollama models and Docker data are on D:. Create `.venv` in the project, `.gitignore` (`.env`, `.venv`, `data/`), and `CLAUDE.md` containing the line `@PLAN.md` plus "Follow the rules in PLAN.md". Create `.claude/settings.json` denying `Read(./.env)` and `Bash(git push *)`.
+  Check: versions and findings written under Notes.
+- [ ] **1. First calls.** Small script: one chat answer and one embedding from Ollama, one connection to Qdrant.
+  Check: all three succeed.
+- [ ] **2. Ingestion.** Load files from `data/docs`, split into chunks, embed, store in a new Qdrant collection with file name and page. Running it twice must not create duplicates.
+  Check: the chunk count is the same after a second run.
+- [ ] **3. RAG answer.** Retrieve the closest chunks and answer only from them, citing file and page. Say "I don't know" when the documents don't contain the answer.
+  Check: 3 questions with answers in the documents, 1 without.
+- [ ] **4. Agent.** LangGraph agent with tools: document search, calculator (no `eval`), list documents. Limit the number of loops.
+  Check: logs show the right tool for each kind of question.
+- [ ] **5. API.** FastAPI: `/health`, `/ingest`, `/chat` (answer, sources, latency, token counts). Log each request.
+  Check: tests pass and `/docs` works.
+- [ ] **6. Interface.** Streamlit chat that calls the API and shows sources, latency and tokens. File upload.
+  Check: upload a file and ask about it.
+- [ ] **7. API provider option.** Let `.env` switch to a hosted model. I add the key myself. Add cost per request using prices from settings (0 for local).
+  Check: local mode still works. Mark hosted mode "untested" if I give no key.
+- [ ] **8. Evaluation.** About 15 questions with expected answers, drafted from my documents for me to correct. RAGAS: faithfulness, answer relevancy, context precision, context recall. One request at a time, since the GPU is small. Compare two chunk sizes.
+  Check: real results saved to a file, including failures and latency.
+- [ ] **9. Docker.** Dockerfile and compose for API and UI, connecting to Ollama and my existing Qdrant through `host.docker.internal`.
+  Check: the app answers a question from the containers.
+- [ ] **10. README.** What it does, a diagram, how to run, real evaluation results, limits.
+
+## Notes
+(Claude Code adds dated comments here.)
+
+### 2026-12-29, step 0
+**Versions:** Python 3.13.2, pip 24.3.1 (venv), Ollama 0.40.26, Docker 29.3.1, Git 2.49.0.
+
+**Findings**
+- Disk: C: has about 0.9 GB free, D: about 211 GB.
+- GPU: RTX 2060, 6144 MiB total, about 5.2 GB free at check time. NVIDIA driver is 457.20 (old). The Ollama log shows it using the GPU through Vulkan, not CUDA. Speed not measured yet.
+- Ollama models: `qwen2.5-coder:7b` (4.7 GB, Ollama lists tool support) and `nomic-embed-text`. `bge-m3` is not installed.
+- Ollama models are on D: (`D:\AI\models`, from the server log; the `OLLAMA_MODELS` env variable is not set).
+- Leftover on C: an unfinished download in `C:\Users\ismai\.ollama\models\blobs` (`sha256-2bada8a7...-partial*`, 4.4 GB, dated 2026-07-07). Not deleted, ask first.
+- Docker data is on D: (`D:\DockerData\DockerDesktopWSL`). Docker was stopped; Docker Desktop was started for this check, no container was started or changed.
+- Qdrant was NOT running. Two stopped containers both map ports 6333/6334, so only one can run at a time: `qdrant` (volume `qdrant_storage`) and `code-provisioning-qdrant` (volume `codeprovisioning_qdrant_data`, belongs to another project). Suggested: `qdrant`. Collections not checked.
+
+**Decisions**
+- pip cache goes to `.cache/pip` in the project, set in `.venv/pip.ini`. Recreate that file if `.venv` is rebuilt.
+- `TEMP` is still on C:. Point `TEMP`/`TMP` to a folder on D: before big pip installs.
+- Added `.cache/` and Python cache files to `.gitignore`.
+- The deny rule `Bash(git push *)` names only the Bash tool, so the PowerShell tool may not be covered. The "never push" rule still applies.
+
+**To watch:** Qwen's 7B weights nearly fill the GPU, so it and `bge-m3` may not fit together. Check in step 1.
