@@ -11,10 +11,10 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 0 (setup)
-- What works now: `.venv`, git repo and config files. No app code yet
-- Next step: 1
-- Blocked by: nothing
+- Last finished step: 1 (first calls)
+- What works now: `app/config.py` (settings from `.env`) and `scripts/first_calls.py` (chat, embedding, Qdrant all OK)
+- Next step: 2 (needs a few PDF/TXT/MD files in `data/docs`)
+- Blocked by: nothing for step 2. Before step 4: choose a chat model that makes real tool calls (see Notes, step 1)
 
 ## My machine
 - Windows, PowerShell, 16 GB RAM, RTX 2060
@@ -44,7 +44,7 @@ tests/
 ## Steps
 - [x] **0. Setup.** Check Python version, `ollama list`, GPU memory, the Qdrant port, free space, and that Ollama models and Docker data are on D:. Create `.venv` in the project, `.gitignore` (`.env`, `.venv`, `data/`), and `CLAUDE.md` containing the line `@PLAN.md` plus "Follow the rules in PLAN.md". Create `.claude/settings.json` denying `Read(./.env)` and `Bash(git push *)`.
   Check: versions and findings written under Notes.
-- [ ] **1. First calls.** Small script: one chat answer and one embedding from Ollama, one connection to Qdrant.
+- [x] **1. First calls.** Small script: one chat answer and one embedding from Ollama, one connection to Qdrant.
   Check: all three succeed.
 - [ ] **2. Ingestion.** Load files from `data/docs`, split into chunks, embed, store in a new Qdrant collection with file name and page. Running it twice must not create duplicates.
   Check: the chunk count is the same after a second run.
@@ -97,3 +97,17 @@ tests/
 - To it: `docker stop qdrant`, then in `D:\DevProjects\codeProvisioning`: `docker compose start`
 - Back: `docker compose stop` there, then `docker start qdrant`
 - Never use `docker compose down -v` there: it deletes that project's data.
+
+### 2026-12-29, step 1
+**Run:** `.venv\Scripts\python -m scripts.first_calls` from the project root. Exit code 0 if all pass, 1 otherwise (failure case tested too).
+
+**Results:** chat OK (17.0 s including model load, 18.8 tokens/s on one 21-token answer), `bge-m3` OK (1024 dimensions), Qdrant OK.
+
+**Findings**
+- `qwen2.5-coder:7b` does NOT make usable tool calls here: in 3 of 3 prompts `tool_calls` was empty and the call came back as JSON text. It also picked the calculator for "Hello!". Fine for steps 2-3, not for the step 4 agent. Needs a replacement; ask the user before downloading.
+- The 7B model does not fully fit on the GPU with a 4096 context (13% CPU / 87% GPU).
+- After the embedding call only `bge-m3` was still loaded, so expect a reload delay when switching between chat and embeddings.
+
+**Decisions**
+- Packages pinned in `requirements.txt` (direct ones only). `TEMP`/`TMP` were pointed to `.cache/tmp` for the pip install; do the same next time.
+- Defaults in `app/config.py` match `.env.example`, so no `.env` is needed yet.

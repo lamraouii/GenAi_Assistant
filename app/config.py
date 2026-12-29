@@ -1,0 +1,14 @@
+"""Settings, read from .env (defaults match .env.example)."""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen2.5-coder:7b")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
+NUM_CTX = int(os.getenv("NUM_CTX", "4096"))
+QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
