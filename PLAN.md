@@ -14,7 +14,7 @@
 - Last finished step: 0 (setup)
 - What works now: `.venv`, git repo and config files. No app code yet
 - Next step: 1
-- Blocked by: the user must choose which Qdrant container to start (see Notes, 2026-12-29). `bge-m3` also has to be pulled
+- Blocked by: `bge-m3` download still running on 2026-12-29 (slow connection). Check `ollama list`; if missing, run `ollama pull bge-m3`, it resumes
 
 ## My machine
 - Windows, PowerShell, 16 GB RAM, RTX 2060
@@ -86,3 +86,14 @@ tests/
 - The deny rule `Bash(git push *)` names only the Bash tool, so the PowerShell tool may not be covered. The "never push" rule still applies.
 
 **To watch:** Qwen's 7B weights nearly fill the GPU, so it and `bge-m3` may not fit together. Check in step 1.
+
+### 2026-12-29, after step 0 (user approved all three)
+- Qdrant: this project uses the `qdrant` container (v1.18.3, `http://localhost:6333`). It was attached to no Docker network, so its ports were not reachable. Fixed with `docker network connect bridge qdrant` and a restart. Now answers on 6333.
+- It already holds collections `code-review` and `code-review-history`. Never touch them; create our own collection.
+- Deleted the unfinished July download on C:. It freed almost nothing (C: still under 1 GB free): the file showed 4.4 GB but was mostly empty space.
+- `bge-m3` is downloading to `D:\AI\models`.
+
+**Switching to the codeProvisioning project** (same ports, only one Qdrant at a time; its data is in Docker volumes on D:, not changed; switch not tested)
+- To it: `docker stop qdrant`, then in `D:\DevProjects\codeProvisioning`: `docker compose start`
+- Back: `docker compose stop` there, then `docker start qdrant`
+- Never use `docker compose down -v` there: it deletes that project's data.
