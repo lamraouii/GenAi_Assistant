@@ -11,10 +11,10 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 1 (first calls)
-- What works now: `app/config.py` (settings from `.env`) and `scripts/first_calls.py` (chat, embedding, Qdrant all OK)
-- Next step: 2 (needs a few PDF/TXT/MD files in `data/docs`)
-- Blocked by: nothing for step 2. Before step 4: choose a chat model that makes real tool calls (see Notes, step 1)
+- Last finished step: 2 (ingestion)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`)
+- Next step: 3
+- Blocked by: nothing. Step 4 must deal with the chat model's tool-call problem (see Notes, steps 1 and 2)
 
 ## My machine
 - Windows, PowerShell, 16 GB RAM, RTX 2060
@@ -46,7 +46,7 @@ tests/
   Check: versions and findings written under Notes.
 - [x] **1. First calls.** Small script: one chat answer and one embedding from Ollama, one connection to Qdrant.
   Check: all three succeed.
-- [ ] **2. Ingestion.** Load files from `data/docs`, split into chunks, embed, store in a new Qdrant collection with file name and page. Running it twice must not create duplicates.
+- [x] **2. Ingestion.** Load files from `data/docs`, split into chunks, embed, store in a new Qdrant collection with file name and page. Running it twice must not create duplicates.
   Check: the chunk count is the same after a second run.
 - [ ] **3. RAG answer.** Retrieve the closest chunks and answer only from them, citing file and page. Say "I don't know" when the documents don't contain the answer.
   Check: 3 questions with answers in the documents, 1 without.
@@ -111,3 +111,22 @@ tests/
 **Decisions**
 - Packages pinned in `requirements.txt` (direct ones only). `TEMP`/`TMP` were pointed to `.cache/tmp` for the pip install; do the same next time.
 - Defaults in `app/config.py` match `.env.example`, so no `.env` is needed yet.
+
+### 2026-12-29, step 2
+**Run:** `.venv\Scripts\python -m app.ingest`. Tests: `.venv\Scripts\python -m pytest -q` (in-memory Qdrant, no GPU).
+
+**Results:** 1st run added 100 chunks (45 + 23 + 32) in 29.6 s; 2nd run added 0, total still 100. All 100 chunks were checked against the text of the page they cite. 6 tests pass.
+
+**User decision:** do not download another Qwen unless it is really needed. For step 4, first try the installed `qwen2.5-coder:7b` with its JSON-as-text tool calls parsed by our code or with structured output. Ask for a download only if that fails.
+
+**Decisions**
+- Documents are 3 French course slide PDFs. The user had put them in `.venv/data`; moved to `data/docs`.
+- Chunks never span two pages, so page citations are exact. 1000 characters, 150 overlap; most slides are one chunk.
+- Chunk ID = hash of model, file, page, position and text. Ingestion makes the collection match the folder: chunks of changed or deleted files are removed. An unreadable file keeps its old chunks; an empty folder stops with an error.
+- `qdrant-client` is used directly: `langchain-qdrant` 1.2.0 needs a client below 1.16.
+- `qdrant-client` pinned to 1.18.0 to match server 1.18.3 (1.21.0 gave an incompatibility warning).
+
+**To watch in step 3**
+- Similarity scores (4 test queries): best match was 0.60-0.67 for the 3 course questions, 0.40 for an unrelated one. Too few queries to fix a threshold.
+- Title-only slides are stored as very short chunks (6 under 50 characters) and can appear for unrelated questions.
+- Formulas in the PDFs are extracted as flat text (matrices and fractions lose their layout). Images are not read.
