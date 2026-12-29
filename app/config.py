@@ -18,3 +18,4 @@ CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 TOP_K = int(os.getenv("TOP_K", "5"))
 EMBED_QUERY_ON_CPU = os.getenv("EMBED_QUERY_ON_CPU", "true").lower() == "true"
+MAX_TOOL_CALLS = int(os.getenv("MAX_TOOL_CALLS", "4"))

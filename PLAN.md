@@ -11,10 +11,10 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 3 (RAG answer)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know")
-- Next step: 4
-- Blocked by: nothing. Step 4 must deal with the chat model's tool-call problem (see Notes, steps 1 and 2)
+- Last finished step: 4 (agent)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents)
+- Next step: 5
+- Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
 - Windows, PowerShell, 16 GB RAM, RTX 2060
@@ -50,7 +50,7 @@ tests/
   Check: the chunk count is the same after a second run.
 - [x] **3. RAG answer.** Retrieve the closest chunks and answer only from them, citing file and page. Say "I don't know" when the documents don't contain the answer.
   Check: 3 questions with answers in the documents, 1 without.
-- [ ] **4. Agent.** LangGraph agent with tools: document search, calculator (no `eval`), list documents. Limit the number of loops.
+- [x] **4. Agent.** LangGraph agent with tools: document search, calculator (no `eval`), list documents. Limit the number of loops.
   Check: logs show the right tool for each kind of question.
 - [ ] **5. API.** FastAPI: `/health`, `/ingest`, `/chat` (answer, sources, latency, token counts). Log each request.
   Check: tests pass and `/docs` works.
@@ -145,3 +145,25 @@ tests/
 - RAM is tight: 0.4 to 1.6 GB free with both models loaded. If the PC slows down, close the browser or set `EMBED_QUERY_ON_CPU=false`.
 - Most of the time goes to the 7B chat model. Prompts were about 860 to 1240 tokens in the 3 refusals measured, well under the 4096 context.
 - The code checks that a citation exists, not that the cited page really supports the sentence. Step 8 (faithfulness) measures that.
+
+### 2026-12-29, step 4
+**Run:** `.venv\Scripts\python -m app.agent "question"` (logs each decision). Check: `.venv\Scripts\python -m scripts.check_agent` (about 3 minutes; add numbers to run only some questions, e.g. `2 6`).
+
+**Results:** 8/8 live questions used the right tool (search, calculator, list, none for a greeting, search + calculator, refusal). 2.6 to 27 s per question, 54 s for the two-tool one. 52 unit tests pass. The step 3 check still gave 6/6 after its citation code was moved to a function. The prompts and code were adjusted while using these questions, so 8/8 is not an evaluation (step 8).
+
+**How it works:** `decide -> tool -> decide ... -> answer`. Each decision is JSON whose shape Ollama enforces (`with_structured_output`, `json_schema`), so the installed `qwen2.5-coder:7b` works and no download is needed.
+
+**Decisions**
+- Tool results are numbered evidence and the answer must cite them. Two exceptions in code: an exact calculator value in the answer counts as cited, and so does a file list when it is the only result.
+- Limits: `MAX_TOOL_CALLS` (4), at most 8 excerpts per question (to fit the 4096 context), LangGraph `recursion_limit`.
+- The 7B model often repeats its last call. The code asks once more without that tool, and stops if a call is still repeated.
+- From the second decision on, the model first writes what is `missing`. If it finishes without any lookup, the code searches first.
+- Greetings get a fixed text, so the model cannot give an answer without a source there.
+- Calculator (`app/calculator.py`) walks the syntax tree and allows only arithmetic, with size limits. Decimal commas are rejected, because `1,000` is ambiguous.
+- System text, question and results come first in every prompt and the task last, so Ollama can reuse what it already read.
+
+**To watch**
+- "What is tokenization?" was answered in French, copied from the slide: the model does not always follow the question's language.
+- Arithmetic done by the model itself is not detected if the answer also cites a document. It happened once before the repeat fix.
+- No conversation memory: each question is independent. Decide in step 5 or 6 if follow-up questions are needed.
+- Token counts are not collected yet; step 5 needs them from both the decisions and the answer.

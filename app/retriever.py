@@ -77,6 +77,12 @@ def search(question: str, client: QdrantClient, embedder, k: int | None = None) 
     return [c for c in chunks if len(c.text) >= MIN_CHARS][:k]
 
 
+def cited_numbers(reply: str, count: int) -> list[int]:
+    """Read [1] and [1, 2] in a reply. Numbers that match nothing are ignored."""
+    groups = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", reply)
+    return sorted({int(n) for g in groups for n in g.split(",") if 1 <= int(n) <= count})
+
+
 def answer(question: str, client: QdrantClient, embedder, llm) -> Answer:
     chunks = search(question, client, embedder)
     if not chunks:
@@ -86,9 +92,7 @@ def answer(question: str, client: QdrantClient, embedder, llm) -> Answer:
         [("system", SYSTEM), ("human", f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}")]
     ).content.strip()
 
-    # Accept [1], [1, 2] and ignore numbers that match no excerpt.
-    groups = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", reply)
-    cited = sorted({int(n) for g in groups for n in g.split(",") if 1 <= int(n) <= len(chunks)})
+    cited = cited_numbers(reply, len(chunks))
     if NO_ANSWER in reply or not cited:  # no source means we cannot trust the answer
         return Answer(DONT_KNOW, chunks=chunks, found=False)
     return Answer(reply, [f"[{n}] {chunks[n - 1].label}" for n in cited], chunks)
