@@ -131,3 +131,47 @@ def test_docs_page(api):
     client = api(fake_services())
     assert client.get("/docs").status_code == 200
     assert {"/health", "/ingest", "/chat"} <= client.get("/openapi.json").json()["paths"].keys()
+
+
+def send(client, name, data=b"Bonjour tout le monde. " * 5):
+    return client.post("/upload", files={"file": (name, data)})
+
+
+def test_upload_saves_and_indexes(api, tmp_path):
+    response = send(api(fake_services()), "note été.md")
+    assert response.status_code == 200
+    assert response.json()["files"] == {"chat.txt": 1, "note été.md": 1}
+    assert (tmp_path / "note été.md").exists()
+
+
+def test_upload_never_replaces_a_file(api, tmp_path):
+    before = (tmp_path / "chat.txt").read_bytes()
+    assert send(api(fake_services()), "chat.txt", b"other").status_code == 409
+    assert (tmp_path / "chat.txt").read_bytes() == before
+
+
+@pytest.mark.parametrize("name", ["../evil.txt", "..\\evil.txt", "C:\\x\\evil.txt"])
+def test_upload_stays_in_the_folder(api, tmp_path, name):
+    assert send(api(fake_services()), name).status_code == 200
+    assert {p.name for p in tmp_path.iterdir()} == {"chat.txt", "evil.txt"}
+    assert not (tmp_path.parent / "evil.txt").exists()
+
+
+@pytest.mark.parametrize("name, data, status", [
+    ("virus.exe", b"x", 415), ("CON.txt", b"x", 422), ("note:b.txt", b"x", 422), (".txt", b"x", 422),
+    ("empty.txt", b"", 422), ("broken.pdf", b"not a pdf", 422), ("big.txt", b"x" * (1024 * 1024 + 1), 413),
+])
+def test_upload_refused_leaves_nothing(api, tmp_path, monkeypatch, name, data, status):
+    monkeypatch.setattr(config, "MAX_UPLOAD_MB", 1)
+    assert send(api(fake_services()), name, data).status_code == status
+    assert [p.name for p in tmp_path.iterdir()] == ["chat.txt"]
+
+
+def test_upload_is_undone_when_ollama_is_down(api, tmp_path):
+    services = fake_services()
+
+    def fail(text):
+        raise ConnectionError("no")
+    services.ingest_embedder = SimpleNamespace(embed_query=fail)
+    assert send(api(services), "new.txt").status_code == 503
+    assert not (tmp_path / "new.txt").exists()

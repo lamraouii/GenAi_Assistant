@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 5 (API)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/chat`)
-- Next step: 6
+- Last finished step: 6 (interface)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload)
+- Next step: 7
 - Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
@@ -54,7 +54,7 @@ tests/
   Check: logs show the right tool for each kind of question.
 - [x] **5. API.** FastAPI: `/health`, `/ingest`, `/chat` (answer, sources, latency, token counts). Log each request.
   Check: tests pass and `/docs` works.
-- [ ] **6. Interface.** Streamlit chat that calls the API and shows sources, latency and tokens. File upload.
+- [x] **6. Interface.** Streamlit chat that calls the API and shows sources, latency and tokens. File upload.
   Check: upload a file and ask about it.
 - [ ] **7. API provider option.** Let `.env` switch to a hosted model. I add the key myself. Add cost per request using prices from settings (0 for local).
   Check: local mode still works. Mark hosted mode "untested" if I give no key.
@@ -184,3 +184,20 @@ tests/
 - `/ingest` loads `bge-m3` on the GPU even when nothing changed, so the next question may be slower while Qwen reloads.
 - `/health` takes about 2.3 s, with or without a chat running. Not investigated; possibly `localhost` trying IPv6 first on Windows.
 - Step 6 needs an upload endpoint (check the file name and type, needs the `python-multipart` package), and a decision on follow-up questions: `/chat` has no memory.
+
+### 2026-12-30, step 6
+**Run:** two terminals: `.venv\Scripts\python -m app.api`, then `.venv\Scripts\python -m streamlit run ui/streamlit_app.py`, and open `http://127.0.0.1:8501`. Use `python -m streamlit` (not `streamlit` alone), so the page can import `app.config`. Check, with the API running: `.venv\Scripts\python -m scripts.check_ui`.
+
+**Results:** 83 unit tests pass. Live check OK: the page code (run by Streamlit's `AppTest`) uploaded a file with an invented fact (1 chunk, total 101), then answered the question about it with the right number and source (24.6 s, 2163 + 68 tokens). The test file was removed, total back to 100. The Streamlit server also started and answered its health check. The page was not looked at in a real browser.
+
+**User decision:** no conversation memory. Each question is independent, and the page says so.
+
+**Decisions**
+- New endpoint `POST /upload`: saves one file in `data/docs` and indexes it. PDF, TXT, MD only, `MAX_UPLOAD_MB` (20). It never replaces an existing file (409). If the file cannot be read or indexing fails, the new file is removed again.
+- Only the file name is kept, never a folder. Names are checked with `ntpath.isreserved`, which needs Python 3.13 (matters for the Docker image in step 9).
+- `API_URL` and `MAX_UPLOAD_MB` are new settings. `.streamlit/config.toml` limits the page to this computer and turns off usage statistics. Docker (step 9) must override the address.
+
+**To watch**
+- An upload during a long answer waits for it to finish (same lock).
+- The page has no way to delete a document: remove it from `data/docs`, then call `/ingest`.
+- Uploads pass through the temp folder, which is on C: (almost full). Fine for small files.

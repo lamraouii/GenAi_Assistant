@@ -1,0 +1,6 @@
+[server]
+address = "127.0.0.1"  # this computer only
+headless = true  # no email question at first start
+
+[browser]
+gatherUsageStats = false

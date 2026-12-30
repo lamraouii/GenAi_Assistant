@@ -19,3 +19,5 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 TOP_K = int(os.getenv("TOP_K", "5"))
 EMBED_QUERY_ON_CPU = os.getenv("EMBED_QUERY_ON_CPU", "true").lower() == "true"
 MAX_TOOL_CALLS = int(os.getenv("MAX_TOOL_CALLS", "4"))
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "20"))

@@ -4,13 +4,15 @@ Run from the project root: .venv\\Scripts\\python -m app.api
 Then open http://127.0.0.1:8000/docs
 """
 import logging
+import ntpath
 import time
+import unicodedata
 from contextlib import asynccontextmanager
 from threading import Lock
 
 import httpx
 import uvicorn
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_ollama import OllamaEmbeddings
@@ -21,7 +23,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from app import config
 from app.agent import ask, build_agent
-from app.ingest import ingest
+from app.ingest import EXTENSIONS, ingest
 from app.retriever import make_embedder, make_llm
 
 log = logging.getLogger("api")
@@ -151,17 +153,60 @@ def health(services: Services = Depends(get_services)) -> HealthResponse:
     return result if healthy else JSONResponse(result.model_dump(), 503)
 
 
+def update_index(services: Services) -> dict:
+    """Run the ingestion. The caller must hold services.busy."""
+    try:
+        report = ingest(services.client, services.ingest_embedder, config.DOCS_DIR)
+    except RuntimeError as exc:  # empty folder, or collection made with another model
+        raise HTTPException(409, str(exc)) from exc
+    log.info("ingest: added %d, removed %d, total %d, %d error(s)",
+             report["added"], report["removed"], report["total"], len(report["errors"]))
+    return report
+
+
 @app.post("/ingest")
 def run_ingest(services: Services = Depends(get_services)) -> IngestResponse:
     """Make the index match the documents folder."""
     start = time.perf_counter()
     with services.busy:
+        report = update_index(services)
+    return IngestResponse(**report, latency_ms=elapsed_ms(start))
+
+
+def safe_name(filename: str | None) -> str:
+    """Keep only the file name (never a folder) and refuse names that Windows cannot store."""
+    name = unicodedata.normalize("NFC", ntpath.basename(filename or ""))
+    if not name or name.startswith(".") or len(name) > 150 or ntpath.isreserved(name):
+        raise HTTPException(422, "Invalid file name.")
+    if ntpath.splitext(name)[1].lower() not in EXTENSIONS:
+        raise HTTPException(415, f"Only these files are accepted: {', '.join(sorted(EXTENSIONS))}")
+    return name
+
+
+@app.post("/upload")
+def upload(file: UploadFile, services: Services = Depends(get_services)) -> IngestResponse:
+    """Save one new document and index it. An existing file is never replaced."""
+    start = time.perf_counter()
+    name = safe_name(file.filename)
+    limit = config.MAX_UPLOAD_MB * 1024 * 1024
+    data = file.file.read(limit + 1)
+    if len(data) > limit:
+        raise HTTPException(413, f"The file is larger than {config.MAX_UPLOAD_MB} MB.")
+    path = config.DOCS_DIR / name
+    with services.busy:
+        config.DOCS_DIR.mkdir(parents=True, exist_ok=True)
         try:
-            report = ingest(services.client, services.ingest_embedder, config.DOCS_DIR)
-        except RuntimeError as exc:  # empty folder, or collection made with another model
-            raise HTTPException(409, str(exc)) from exc
-    log.info("ingest: added %d, removed %d, total %d, %d error(s)",
-             report["added"], report["removed"], report["total"], len(report["errors"]))
+            with path.open("xb") as out:  # x: fails if the file exists
+                out.write(data)
+        except FileExistsError as exc:
+            raise HTTPException(409, f"A file named {name} already exists.") from exc
+        try:
+            report = update_index(services)
+            if name in report["errors"]:
+                raise HTTPException(422, f"Cannot read {name}: {report['errors'][name]}")
+        except Exception:
+            path.unlink()  # only the file we just created, so the user can try again
+            raise
     return IngestResponse(**report, latency_ms=elapsed_ms(start))
 
 
