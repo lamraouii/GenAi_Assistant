@@ -6,3 +6,5 @@ python-dotenv==1.2.5
 langchain-text-splitters==1.2.0
 pypdf==7.4.2
 pytest==9.2.0
+fastapi==0.170.6
+uvicorn==0.58.0

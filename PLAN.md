@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 4 (agent)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents)
-- Next step: 5
+- Last finished step: 5 (API)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/chat`)
+- Next step: 6
 - Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
@@ -52,7 +52,7 @@ tests/
   Check: 3 questions with answers in the documents, 1 without.
 - [x] **4. Agent.** LangGraph agent with tools: document search, calculator (no `eval`), list documents. Limit the number of loops.
   Check: logs show the right tool for each kind of question.
-- [ ] **5. API.** FastAPI: `/health`, `/ingest`, `/chat` (answer, sources, latency, token counts). Log each request.
+- [x] **5. API.** FastAPI: `/health`, `/ingest`, `/chat` (answer, sources, latency, token counts). Log each request.
   Check: tests pass and `/docs` works.
 - [ ] **6. Interface.** Streamlit chat that calls the API and shows sources, latency and tokens. File upload.
   Check: upload a file and ask about it.
@@ -167,3 +167,20 @@ tests/
 - Arithmetic done by the model itself is not detected if the answer also cites a document. It happened once before the repeat fix.
 - No conversation memory: each question is independent. Decide in step 5 or 6 if follow-up questions are needed.
 - Token counts are not collected yet; step 5 needs them from both the decisions and the answer.
+
+### 2026-12-30, step 5
+**Run:** `.venv\Scripts\python -m app.api`, then open `http://127.0.0.1:8000/docs`. Docker Desktop and the `qdrant` container must be running (`docker start qdrant`; it can take some seconds to answer). Stop with Ctrl+C.
+
+**Results:** 64 unit tests pass (12 new for the API). Live: `/docs` and `/health` 200; `/ingest` added 0, total 100 (8.8 s); 3 chats correct: search 30.7 s right after ingestion (2556 + 78 tokens), calculator 4.8 s (877 + 59), refusal 9.9 s (2845 + 48). With Ollama and Qdrant unreachable: `/health`, `/chat` and `/ingest` return 503 with a message.
+
+**Decisions**
+- Token counts come from LangChain's `UsageMetadataCallbackHandler`, passed through `ask(..., callbacks=[...])`. They add up every decision and the answer. Embedding tokens are not counted.
+- One chat or ingestion at a time (a lock), because the GPU is small. Others wait, and `latency_ms` includes that wait. `/health` does not wait.
+- Errors: 422 bad question, 409 nothing indexed or empty folder, 503 Ollama or Qdrant problem.
+- Logs go to the console: one line per request, one per chat (tools, sources, tokens), and the agent's decisions. The agent also logs the question text.
+- The API listens on 127.0.0.1 only and has no login. Host and port are fixed in `main()`; step 9 (Docker) needs `0.0.0.0` inside the container, e.g. `uvicorn app.api:app --host 0.0.0.0`.
+
+**To watch**
+- `/ingest` loads `bge-m3` on the GPU even when nothing changed, so the next question may be slower while Qwen reloads.
+- `/health` takes about 2.3 s, with or without a chat running. Not investigated; possibly `localhost` trying IPv6 first on Windows.
+- Step 6 needs an upload endpoint (check the file name and type, needs the `python-multipart` package), and a decision on follow-up questions: `/chat` has no memory.

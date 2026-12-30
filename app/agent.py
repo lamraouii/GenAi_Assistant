@@ -237,12 +237,12 @@ def build_agent(client: QdrantClient, embedder, llm):
     return graph.compile()
 
 
-def ask(agent, question: str) -> AgentAnswer:
+def ask(agent, question: str, callbacks: list | None = None) -> AgentAnswer:
     log.info("question: %s", question)
     final = agent.invoke(
         {"question": question, "calls": [], "evidence": [], "errors": []},
         # Second safety net: LangGraph itself stops a graph that runs too many nodes.
-        {"recursion_limit": 2 * config.MAX_TOOL_CALLS + 5},
+        {"recursion_limit": 2 * config.MAX_TOOL_CALLS + 5, "callbacks": callbacks},
     )
     return AgentAnswer(final["text"], final["sources"], final["calls"], final["found"])
 
