@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 7 (hosted model option; tested only with local mode and a local stand-in, no real provider)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload), `CHAT_PROVIDER` in `.env` (local or hosted chat model, cost per request)
-- Next step: 8
+- Last finished step: 8 (evaluation; chunks of 1000 characters kept)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload), `CHAT_PROVIDER` in `.env` (local or hosted chat model, cost per request; hosted never tested with a real provider), `eval/run_eval.py` (16 questions, results in `eval/results/`)
+- Next step: 9
 - Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
@@ -58,7 +58,7 @@ tests/
   Check: upload a file and ask about it.
 - [x] **7. API provider option.** Let `.env` switch to a hosted model. I add the key myself. Add cost per request using prices from settings (0 for local).
   Check: local mode still works. Mark hosted mode "untested" if I give no key.
-- [ ] **8. Evaluation.** About 15 questions with expected answers, drafted from my documents for me to correct. RAGAS: faithfulness, answer relevancy, context precision, context recall. One request at a time, since the GPU is small. Compare two chunk sizes.
+- [x] **8. Evaluation.** About 15 questions with expected answers, drafted from my documents for me to correct. RAGAS: faithfulness, answer relevancy, context precision, context recall. One request at a time, since the GPU is small. Compare two chunk sizes.
   Check: real results saved to a file, including failures and latency.
 - [ ] **9. Docker.** Dockerfile and compose for API and UI, connecting to Ollama and my existing Qdrant through `host.docker.internal`.
   Check: the app answers a question from the containers.
@@ -218,3 +218,36 @@ tests/
 - `/health` does not check the hosted model; a wrong key shows up on the first question.
 - Some providers may refuse `max_completion_tokens` (sent by the client) or `temperature=0`; reasoning models may need more than the 600 output tokens set in `make_llm`.
 - Cost ignores cached-token discounts, and failed requests are not counted.
+
+### 2026-12-31, step 8
+**Run:** `.venv\Scripts\python -m pip install -r requirements-eval.txt`, then `.venv\Scripts\python -m eval.run_eval` (about 30 minutes; it saves after each result and resumes). `--check-judge` tests the judge, `--only 11 14` runs some questions. If a question or reference is corrected, only what depends on it runs again.
+
+**Results** (`eval/results/summary.md`; 13 questions with an answer in the documents, 3 without; the user approved the questions):
+
+| | chunks of 1000 | chunks of 400 |
+|---|---|---|
+| Answered / expected page cited | 13/13, 13/13 | 13/13, 13/13 |
+| Correct refusals | 3/3 | 3/3 |
+| Faithfulness | 0.92 | 0.90 |
+| Answer relevancy | 0.61 | 0.58 |
+| Context precision | 0.84 | 0.75 |
+| Context recall | 1.00 | 0.98 |
+| Latency, median / max | 10.3 / 17.5 s | 8.8 / 17.7 s |
+
+**Found by reading all 32 answers (the scores above do not show it):**
+- 400 gave only 3 of the 6 drawbacks of k-NN (question 9): the slide was cut. 1000 gave all 6.
+- Both sizes give a wrong min-max formula (question 10): PDF extraction loses the fraction. "Answered 13/13" therefore does not mean 13 correct answers.
+- Questions 5 and 9 are in English but were answered in French.
+
+**Decision:** keep 1000 characters. It is a bit slower but gave the complete answer. The score differences are small and come from one run of 13 questions, so they prove little alone.
+
+**How far to trust it**
+- The same 7B model answers and judges. It ranked a clearly good case above a clearly bad one for all 4 metrics (`judge_check.json`), but some scores are wrong: question 7 is correct and got 0 for relevancy; question 11 cites the right page and got 0 for context precision.
+- The questions are close to the wording of the slides. Real questions may be harder.
+
+**Technical**
+- RAGAS is only in `requirements-eval.txt`, so the app (and its Docker image) does not need it. The judge calls Ollama's own API with an 8192 context, because the OpenAI-style address cannot set it and long prompts could be cut.
+- `AgentAnswer` now also returns `evidence` (the excerpts), used only by the evaluation.
+- Two new Qdrant collections: `genai_assistant_eval_1000` and `genai_assistant_eval_400`. They can be deleted (ask first); a new run creates them again.
+
+**Ideas, not done:** make the answer follow the question's language; read formulas from the PDFs correctly.

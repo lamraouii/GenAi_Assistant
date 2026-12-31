@@ -1,0 +1,1593 @@
+[
+ {
+  "id": 1,
+  "chunk_size": 1000,
+  "question": "Quelles sont les quatre étapes à suivre pour résoudre un problème d'apprentissage supervisé ?",
+  "reference": "Importer un dataset (features x et cible y), développer un modèle, développer une fonction coût, et développer un algorithme de minimisation.",
+  "answer": "1. Importer un dataset : Il doit contenir des caractéristiques (features, notées x) et une cible (target, notée y). [1]\n2. Développer un modèle : C'est la structure mathématique qui va apprendre à partir des données. [1]\n3. Développer une fonction coût : Elle mesure l'erreur entre les prédictions du modèle et la réalité. [1]\n4. Développer un algorithme de minimisation : Il sert à ajuster les paramètres du modèle pour réduire l'erreur au minimum. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 3"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "quelles sont les quatre étapes à suivre pour résoudre un problème d'apprentissage supervisé"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 3",
+    "text": "Les 4 étapes de l’apprentissage supervisé\nPour résoudre n'importe quel problème d'apprentissage supervisé, il est conseillé de \nsuivre systématiquement ces quatre étapes :\n1.Importer un dataset : Il doit contenir des caractéristiques (features, notées x) et une cible (target, \nnotée y).\n2.Développer un modèle : C'est la structure mathématique qui va apprendre à partir des données.\n3.Développer une fonction coût : Elle mesure l'erreur entre les prédictions du modèle et la réalité.\n4.Développer un algorithme de minimisation : Il sert à ajuster les paramètres du modèle pour \nréduire l'erreur au minimum."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 2",
+    "text": "Contexte et problématique\n• Dans le champ de l'apprentissage artificiel, la classification et la régression constituent deux tâches \nfondamentales de l'apprentissage supervisé. \n1. La classification : prédire une catégorie\n• La classification consiste à attribuer une étiquette ou une classe à une observation. La sortie est discrète et appartient \nà un ensemble fini de catégories.\n• Exemples :\n• Déterminer si un email est un spam ou non-spam.\n• Reconnaître l’espèce d’un animal : alligator ou crocodile.\n• Diagnostiquer une maladie : présente ou absente.\n• Dans une tâche de classification, on parle de classes. Si il n’y a que deux classes, on parle de classification binaire ; s’il y en \na plus, de classification multi-classe.\n2. La régression : prédire une valeur numérique\n• La régression consiste à prédire une valeur continue (un nombre réel). La sortie n’est pas limitée à quelques \ncatégories, mais peut prendre une infinité de valeurs dans un intervalle.\n• Exemples :"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 7",
+    "text": "Fonctionnement pas à pas\n• Étapes de l’algorithme (classification)\n• Choisir une valeur pour *k*\n• Calculer la distance entre le nouveau point et tous les points déjà labellisés\n• Sélectionner les *k* points les plus proches\n• Compter les classes parmi ces *k* voisins\n• Attribuer au nouveau point la classe majoritaire\n• Note : En régression, on fait la moyenne des valeurs des *k* voisins."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 5",
+    "text": "Principe général du k-NN\n• « Dis-moi qui sont tes voisins, je te dirai qui tu es »\n• Type d’algorithme : Apprentissage supervisé\n• Phase d’apprentissage : Aucune phase d’apprentissage explicite – on \nmémorise l’ensemble des données d’entraînement.\n• Procédure pour classifier un nouveau point :\n• On identifie ses k plus proches voisins parmi les données connues.\n• On lui attribue :\n• En classification : la classe majoritaire parmi ces voisins.\n• En régression : la moyenne des valeurs des voisins."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 23",
+    "text": "L’algorithme Itératif\n• On répète cette opération. Depuis un point ak bk :\n• On calcule le gradient grad f ak bk .\n• On se déplace dans la direction opposée −grad f ak bk d'un pas de taille δ (ou η, le taux \nd'apprentissage).\n• La formule de mise à jour est donc :\n• ak+1 bk+1 = ak bk − δ ⋅ grad f ak bk\n• Où :\n• ak bk est la position actuelle.\n• ak+1 bk+1 est la nouvelle position.\n• δ (ou α, ou η) est le pas ou taux d'apprentissage.\n• grad f ak bk est le gradient au point actuel."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.633,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 17.5,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 2,
+  "chunk_size": 1000,
+  "question": "Pourquoi la méthode des moindres carrés pose-t-elle problème avec des millions de données ?",
+  "reference": "Elle devient très lente et gourmande en calculs, à cause des inversions de matrices.",
+  "answer": "La méthode des moindres carrés devient très lente et gourmande en calculs dès que le dataset contient des millions de données. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 10"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "problèmes méthode des moindres carrés millions de données"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 10",
+    "text": "L’algorithme de minimisation\n• La fonction coût J a généralement une forme de parabole. Le but de \nl'algorithme est de trouver le point le plus bas de cette courbe, là où l'erreur est \nminimale. Deux stratégies principales existent :\n1.La Méthode des Moindres Carrés : On cherche mathématiquement le point où la dérivée s'annule \n(tangente horizontale). C'est une solution directe, mais elle devient très lente et gourmande en \ncalculs (inversions de matrices) dès que le dataset contient des millions de données."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "Le modèle linéaire\n• Pour améliorer le modèle, la machine doit mesurer ses erreurs. \n• Si elle prédit un prix de 200 000 € pour un appartement qui en vaut 300 000 €, l'erreur est de 100 \n000 €.\n• La machine va donc mesurer l’erreur pour chaque point\n➔ (f x i − y i )2 On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et \nparce que cela correspond à la distance euclidienne en mathématiques.\n➔ Et on généralise pour tous les points \net on obtient la fonction coût ainsi:\n➔ J a, b =\n1\n2m σi=1 m ((f x i − y i )2)\n➔ On prend la moyenne de toutes les erreurs au carré \nsur les m exemples du dataset. En anglais,\non appelle cela le Mean Squared Error (MSE)."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées\nSi on ne normalise pas, une variable avec de \ngrandes valeurs (ex. prix) va écraser une variable \navec de petites valeurs (ex. nombre de pièces)\nSensible au bruit Un point aberrant (mal labellisé) peut fausser la classification de ses voisins\nMauvais en grande \ndimension\nQuand il y a trop de variables, tous les points \ndeviennent éloignés les uns des autres et la notion \nde \"voisin\" perd son sens\nChoix de k crucial\nUn mauvais choix de k peut donner de mauvais \nrésultats (trop sensible au bruit si k trop petit, trop lisse \nsi k trop grand)"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 33",
+    "text": "Pourquoi passer aux matrices ?\n• Jusqu'à présent, nous avons manipulé les équations de la régression linéaire \nsous forme scalaire (avec des sommes et des indices). Cette approche \nfonctionne, mais elle devient rapidement lourde et inefficace lorsqu'on \ntravaille avec de grands jeux de données ou des modèles complexes."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 11",
+    "text": "L’algorithme de minimisation\n2. La Descente de Gradient (Gradient Descent) : C'est la méthode la plus populaire en \nmachine learning. On part d'un point au hasard, on calcule la pente (dérivée), et on fait un \n\"petit pas\" dans la direction qui descend. On répète l'opération jusqu'à converger vers le \nminimum optimal."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.83,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 10.8,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 3,
+  "chunk_size": 1000,
+  "question": "Que se passe-t-il si le pas de la descente de gradient est trop grand ?",
+  "reference": "On traverse la vallée et on remonte la pente opposée : on oscille d'un bord à l'autre sans jamais se stabiliser au minimum. C'est la divergence.",
+  "answer": "Vous faites un pas trop long. Au lieu d'arriver au centre, vous traversez la vallée et remontez la pente opposée, vous retrouvant sur une ligne de niveau plus haute que la précédente. C'est la divergence. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 25"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "pas de la descente de gradient trop grand"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 25",
+    "text": "L'Importance du Pas (δ) : Visualisation \npar les Lignes de Niveau\n• Imaginez que vous êtes au point a0 b0 et que l'opposé du gradient pointe \nvers le minimum. La taille de votre pas δ est cruciale.\n• Pas idéal : Vous marchez directement jusqu'au fond de la vallée en quelques \nétapes. Les points ak bk se rapprochent rapidement du centre des lignes de \nniveau concentriques.\n• Pas trop petit (δ faible) : Vous avancez à tout petits pas. La trajectoire est \ncorrecte, mais il vous faudra un temps infini pour arriver au centre. Les lignes de \nniveau sont traversées lentement.\n• Pas trop grand (δ élevé) : Vous faites un pas trop long. Au lieu d'arriver au centre, \nvous traversez la vallée et remontez la pente opposée, vous retrouvant sur une \nligne de niveau plus haute que la précédente.\n• Conséquence : Vous commencez à osciller d'un bord à l'autre de la vallée, sans jamais \nvous stabiliser au minimum. C'est la divergence."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 19",
+    "text": "L’algorithme de descente de gradient\n• L'idée de l'algorithme est simple :\n• Partir d'un point initial quelconque a0 b0 .\n• Trouver la direction qui fait descendre la \"pente\" le plus rapidement.\n• Faire un petit pas dans cette direction pour arriver en a1 b1 .\n• Recommencer jusqu'à atteindre le fond."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 15",
+    "text": "L'Algorithme de Descente de Gradient\n• Vous êtes en haut d'une montagne dans le brouillard. Vous devez \ndescendre au refuge (minimum). Vous examinez le sol autour de vous pour \ntrouver la direction où la pente descend le plus fort, vous faites un pas dans \ncette direction, et vous recommencez jusqu'en bas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "L'Algorithme de Descente de Gradient\n• La Descente de Gradient est l'algorithme fondamental pour trouver le \nminimum d'une fonction de plusieurs variables. En apprentissage \nautomatique, on l'utilise pour minimiser la fonction de coût, ce qui revient à \ntrouver les meilleurs paramètres d'un modèle.\n• Imaginons une goutte d’eau en haut d’une colline. La goutte suivra \nnaturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 11",
+    "text": "L’algorithme de minimisation\n2. La Descente de Gradient (Gradient Descent) : C'est la méthode la plus populaire en \nmachine learning. On part d'un point au hasard, on calcule la pente (dérivée), et on fait un \n\"petit pas\" dans la direction qui descend. On répète l'opération jusqu'à converger vers le \nminimum optimal."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.455,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 11.4,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 4,
+  "chunk_size": 1000,
+  "question": "Pourquoi ajoute-t-on une colonne de 1 à la matrice X en régression linéaire ?",
+  "reference": "Pour gérer le biais b dans le modèle.",
+  "answer": "Pour gérer le biais b [2].",
+  "found": true,
+  "sources": [
+   "[2] Chapitre3_Régression_Linéaire.pdf, page 36"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "régression linéaire matrice X colonne de 1"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 5",
+    "text": "Le modèle linéaire\nDans le cas d'une régression linéaire avec une seule variable (x), Le but est que la \nmachine trouve les valeurs de a et b qui permettent à la droite de passer le mieux possible à \ntravers le nuage de points."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 36",
+    "text": "Représentation matricielle du modèle\n• La matrice des caractéristiques X\n• Pour appliquer le modèle à tous les exemples d'un coup, on construit une \nmatrice X qui contient toutes les données. Une astuce essentielle : on \najoute une colonne de 1 pour gérer le biais b.\n• Pour m exemples x 1 x 2 . . . x m :\n• Dimension : m × n + 1 ( ici m × 2)"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 43",
+    "text": "Généralisation : régression \npolynomiale\n• Adaptation matricielle"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 27",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Étape 1 : Calculer le gradient grad J a b .\n• Donc"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 44",
+    "text": "Généralisation : régression \npolynomiale\n• Les formules restent identiques !\n• Prédiction : F = Xθ\n• Coût : J θ =\n1\n2m ൫Xθ − Y)T Xθ − Y\n• Gradient : grad J θ =\n1\nm XT Xθ − Y\n• Mise à jour : θ ← θ − δ ⋅ grad J θ\n• Aucune nouvelle équation à dériver ! Seule la composition de X et θ change."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.413,
+   "context_precision": 0.5,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 8.7,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 5,
+  "chunk_size": 1000,
+  "question": "Why does the linear regression cost function use the square of the errors?",
+  "reference": "To avoid sign problems with negative errors, and because it corresponds to the Euclidean distance.",
+  "answer": "On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et parce que cela correspond à la distance euclidienne en mathématiques. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 8"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "linear regression cost function square errors"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "Le modèle linéaire\n• Pour améliorer le modèle, la machine doit mesurer ses erreurs. \n• Si elle prédit un prix de 200 000 € pour un appartement qui en vaut 300 000 €, l'erreur est de 100 \n000 €.\n• La machine va donc mesurer l’erreur pour chaque point\n➔ (f x i − y i )2 On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et \nparce que cela correspond à la distance euclidienne en mathématiques.\n➔ Et on généralise pour tous les points \net on obtient la fonction coût ainsi:\n➔ J a, b =\n1\n2m σi=1 m ((f x i − y i )2)\n➔ On prend la moyenne de toutes les erreurs au carré \nsur les m exemples du dataset. En anglais,\non appelle cela le Mean Squared Error (MSE)."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 26",
+    "text": "Application concrète : Régression \nlinéaire avec les paramètres a et b\n• Prenons un modèle de régression linéaire simple : y = ax + b. On cherche \nles paramètres a (pente) et b (ordonnée à l'origine) qui minimisent l'erreur.\n• La fonction de coût (souvent l'Erreur Quadratique Moyenne) est une \nfonction f a b que l'on note souvent J a b :\n• On applique la descente de gradient à cette fonction par deux étapes."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 9",
+    "text": "Définition de la Fonction Coût\n• Notation : J a b\n• Calcul : On prend la moyenne de toutes les erreurs au carré sur les m \nexemples du dataset\n• En anglais : Mean Squared Error (MSE)\n• Point important : La fonction coût dépend uniquement des \nparamètres a et b, car le dataset (la réalité) ne peut pas être changé."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 28",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Remarque importante:\n• Pour notre fonction de coût :\n• Nous avons ajouté le 1/2 ,  pour simplifier les calculs \n• Nous avons donc:"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 39",
+    "text": "La fonction coût sous forme matricielle\n• La fonction coût J θ\n• La fonction coût (MSE) s'écrit sous forme matricielle :\n• Ou de façon équivalente :\n• Le résultat est un scalaire (un nombre unique) \nqui représente l'erreur moyenne sur tout le dataset.\nExpression Dimension Rôle\nX m × n + 1 Données d'entrée + colonne de 1\nθ n + 1 × 1 Paramètres du modèle\nY m × 1 Valeurs cibles\nXθ m × 1 Prédictions\nXθ − Y m × 1 Erreurs\nቀXθ − Y)T 1 × m Erreurs en ligne\n൫Xθ − Y)T Xθ − Y 1 × 1 Somme des carrés des erreurs"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.574,
+   "context_precision": 0.833,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 10.4,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 6,
+  "chunk_size": 1000,
+  "question": "Comment k-NN calcule-t-il sa prédiction pour un problème de régression ?",
+  "reference": "Il fait la moyenne (ou la médiane) des valeurs des k plus proches voisins.",
+  "answer": "La prédiction de k-NN pour un problème de régression est la moyenne (ou médiane) des valeurs des k voisins. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 4"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "comment k-NN calcule-t-il sa prédiction pour un problème de régression"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins\n• « Le caractère d’un point est déterminé par celui de ses voisins »\n(Fix & Hodges, 1951 – Cover & Hart, 1960)\n• Cette dualité fait du k-NN un algorithme particulièrement variable, même si \nson usage reste plus fréquent en classification."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées\nSi on ne normalise pas, une variable avec de \ngrandes valeurs (ex. prix) va écraser une variable \navec de petites valeurs (ex. nombre de pièces)\nSensible au bruit Un point aberrant (mal labellisé) peut fausser la classification de ses voisins\nMauvais en grande \ndimension\nQuand il y a trop de variables, tous les points \ndeviennent éloignés les uns des autres et la notion \nde \"voisin\" perd son sens\nChoix de k crucial\nUn mauvais choix de k peut donner de mauvais \nrésultats (trop sensible au bruit si k trop petit, trop lisse \nsi k trop grand)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 5",
+    "text": "Principe général du k-NN\n• « Dis-moi qui sont tes voisins, je te dirai qui tu es »\n• Type d’algorithme : Apprentissage supervisé\n• Phase d’apprentissage : Aucune phase d’apprentissage explicite – on \nmémorise l’ensemble des données d’entraînement.\n• Procédure pour classifier un nouveau point :\n• On identifie ses k plus proches voisins parmi les données connues.\n• On lui attribue :\n• En classification : la classe majoritaire parmi ces voisins.\n• En régression : la moyenne des valeurs des voisins."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne \ndroite)\nFacile à mettre à jour\nSi on reçoit de nouvelles données, on les \najoute simplement, pas besoin de \nréentraîner un modèle\nFonctionne bien avec des frontières \ncomplexes\nPeut séparer des données de formes très \nvariées, pas seulement en ligne droite"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 6",
+    "text": "Principe général du k-NN\n• L’algorithme des k plus proches voisins est un algorithme d’apprentissage \nsupervisé.\n• L’objectif de l’algorithme est de donner un label à des données.\n• On dispose de données labélisées qui servent à l’apprentissage et à la \nmesure de qualité des prédictions.\n• Une fois l’algorithme entrainé et testé on peut l’employer afin qu’il prédise \nle label d’une nouvelle donnée."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.922,
+   "context_precision": 0.833,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 11.0,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 7,
+  "chunk_size": 1000,
+  "question": "Pourquoi faut-il éviter une valeur paire de k dans k-NN ?",
+  "reference": "Parce qu'une valeur paire produit des ex-aequos.",
+  "answer": "Une valeur paire produit des ex-aequos [1].",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 14"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "raisons pour lesquelles éviter une valeur paire de k dans k-NN"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 14",
+    "text": "Les points clés de k-NN\n1. Choix de la valeur de k\n• On peut choisir la valeur que l’on veut mais …\n• Une valeur paire produit des ex-aequos,\n• Une valeur trop faible va rendre le résultat sensible au bruit,\n• Une valeur trop grande risque de faire sortir des classes.(le risque de regrouper des \nchoses qui n'ont rien à voir entre elles.)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées\nSi on ne normalise pas, une variable avec de \ngrandes valeurs (ex. prix) va écraser une variable \navec de petites valeurs (ex. nombre de pièces)\nSensible au bruit Un point aberrant (mal labellisé) peut fausser la classification de ses voisins\nMauvais en grande \ndimension\nQuand il y a trop de variables, tous les points \ndeviennent éloignés les uns des autres et la notion \nde \"voisin\" perd son sens\nChoix de k crucial\nUn mauvais choix de k peut donner de mauvais \nrésultats (trop sensible au bruit si k trop petit, trop lisse \nsi k trop grand)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins\n• « Le caractère d’un point est déterminé par celui de ses voisins »\n(Fix & Hodges, 1951 – Cover & Hart, 1960)\n• Cette dualité fait du k-NN un algorithme particulièrement variable, même si \nson usage reste plus fréquent en classification."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne \ndroite)\nFacile à mettre à jour\nSi on reçoit de nouvelles données, on les \najoute simplement, pas besoin de \nréentraîner un modèle\nFonctionne bien avec des frontières \ncomplexes\nPeut séparer des données de formes très \nvariées, pas seulement en ligne droite"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 6",
+    "text": "Principe général du k-NN\n• L’algorithme des k plus proches voisins est un algorithme d’apprentissage \nsupervisé.\n• L’objectif de l’algorithme est de donner un label à des données.\n• On dispose de données labélisées qui servent à l’apprentissage et à la \nmesure de qualité des prédictions.\n• Une fois l’algorithme entrainé et testé on peut l’employer afin qu’il prédise \nle label d’une nouvelle donnée."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.0,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 10.2,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 8,
+  "chunk_size": 1000,
+  "question": "Dans l'exemple des crocodiles et des alligators avec k=3, quelle espèce est attribuée au nouvel animal ?",
+  "reference": "Alligator : les trois voisins les plus proches sont tous des alligators.",
+  "answer": "alligator [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 13"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "crocodiles alligators k=3 new animal species"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 13",
+    "text": "À quelle espèce appartient-il ?\n• Choisissons k=3, on ne conserve que les trois animaux les plus proches de notre \nnouvel animal :\n• La classe majoritaire est alligator, et c’est celle qu’on attribue à notre \nnouvel animal.\ndistance classe\n0.072 alligator\n0.310 alligator\n0.482 alligator"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 10",
+    "text": "Exemple\n• On considère deux espèces, les crocodiles et les alligators.\n• On a des raisons de supposer qu’on peut les distinguer en mesurant \nla largeur de leur gueule et la longueur de leur corps.\ngueule longueur classe\n0.17 2.84 alligator\n0.24 3.82 alligator\n0.24 3.39 alligator\n0.2 2.60 alligator\n0.25 4.21 crocodile\n0.47 4.64 crocodile\n0.47 4.48 crocodile\n0.49 4.9 crocodile\n0.46 4.08 crocodile"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 12",
+    "text": "À quelle espèce appartient-il ?\n• On complète les données précédentes avec la distance séparant cet \nanimal des précédents.\n• On emploie ici une distance Euclidienne usuelle :\n• AB = xB − xA 2 + (yB − yA)² distance classe\n0.072 alligator\n0.911 alligator\n0.482 alligator\n0.310 alligator\n1.301 crocodile\n1.752 crocodile\n1.594 crocodile\n2.012 crocodile\n1.200 crocodile"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 17",
+    "text": "Les points clés de k-NN\n3. Le problème des échelles différentes\n• Dans l’exemple des alligators/crocodiles :\n• Largeur de gueule ≈ 0,2\n• Longueur du corps ≈ 3,0\n• Sans pré-traitement, la longueur domine le calcul de la distance. Le voisinage \nest alors déterminé quasi exclusivement par cette variable."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 11",
+    "text": "Exemple\n• On ajoute un nouvel animal dont on connait les caractéristiques mais pas \nl’espèce :\n• Nouveau : gueule = 0.19, longueur = 2.91"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.507,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 9.5,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 9,
+  "chunk_size": 1000,
+  "question": "What are the drawbacks of the k-NN algorithm?",
+  "reference": "It is slow at prediction time, must store all the data, is sensitive to the scale of the data and to noise, works badly in high dimension, and depends strongly on the choice of k.",
+  "answer": "Lent pour faire des prédictions [1]\nStocke toutes les données [1]\nSensible à l'échelle des données [1]\nSensible au bruit [1]\nMauvais en grande dimension [1]\nChoix de k crucial [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 20"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "drawbacks of k-NN algorithm"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées\nSi on ne normalise pas, une variable avec de \ngrandes valeurs (ex. prix) va écraser une variable \navec de petites valeurs (ex. nombre de pièces)\nSensible au bruit Un point aberrant (mal labellisé) peut fausser la classification de ses voisins\nMauvais en grande \ndimension\nQuand il y a trop de variables, tous les points \ndeviennent éloignés les uns des autres et la notion \nde \"voisin\" perd son sens\nChoix de k crucial\nUn mauvais choix de k peut donner de mauvais \nrésultats (trop sensible au bruit si k trop petit, trop lisse \nsi k trop grand)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne \ndroite)\nFacile à mettre à jour\nSi on reçoit de nouvelles données, on les \najoute simplement, pas besoin de \nréentraîner un modèle\nFonctionne bien avec des frontières \ncomplexes\nPeut séparer des données de formes très \nvariées, pas seulement en ligne droite"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins\n• « Le caractère d’un point est déterminé par celui de ses voisins »\n(Fix & Hodges, 1951 – Cover & Hart, 1960)\n• Cette dualité fait du k-NN un algorithme particulièrement variable, même si \nson usage reste plus fréquent en classification."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 14",
+    "text": "Les points clés de k-NN\n1. Choix de la valeur de k\n• On peut choisir la valeur que l’on veut mais …\n• Une valeur paire produit des ex-aequos,\n• Une valeur trop faible va rendre le résultat sensible au bruit,\n• Une valeur trop grande risque de faire sortir des classes.(le risque de regrouper des \nchoses qui n'ont rien à voir entre elles.)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 6",
+    "text": "Principe général du k-NN\n• L’algorithme des k plus proches voisins est un algorithme d’apprentissage \nsupervisé.\n• L’objectif de l’algorithme est de donner un label à des données.\n• On dispose de données labélisées qui servent à l’apprentissage et à la \nmesure de qualité des prédictions.\n• Une fois l’algorithme entrainé et testé on peut l’employer afin qu’il prédise \nle label d’une nouvelle donnée."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.725,
+   "context_precision": 0.75,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 11.4,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 10,
+  "chunk_size": 1000,
+  "question": "Quelle est la formule de la normalisation min-max ?",
+  "reference": "x_norm = (x - x_min) / (x_max - x_min).",
+  "answer": "xnorm = x − xmin xmax − xmin [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 18"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "formule de la normalisation min-max"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 18",
+    "text": "Les points clés de k-NN\n4. La normalisation : donner le même poids à chaque variable\n• Objectif : Ramener toutes les variables dans une échelle comparable (souvent [0, 1] \nou moyenne 0 / écart-type 1).\n• Méthode min-max (normalisation) :\nxnorm = x − xmin xmax − xmin\n• Méthode de standardisation (Z-score) :\nxstd = x − μ σ\n• Avec :\n• x = la valeur d'origine\n• μ (mu) = la moyenne des valeurs de cette variable\n• σ (sigma) = l'écart-type des valeurs de cette variable"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 18",
+    "text": "Prétraitement en NLP\n• Segmenter\n• Normaliser\nNLP-Classique 18"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 29",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Étape 2 : Appliquer la formule de mise à jour.\n• En itérant ces deux équations, le couple a b converge vers la solution \noptimale amin bmin ."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 18",
+    "text": "L’algorithme de descente de gradient\n• Figure (e). On itère le processus pour obtenir une suite de points (ak, bk) \npour lesquels f prend des valeurs de plus en plus petites.\n• Figure (f). On choisit de s’arrêter (selon une condition préalablement \nétablie) et on obtient une valeur approchée (an, bn) du point (amin, bmin) \nen lequel f atteint son minimum."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 44",
+    "text": "Généralisation : régression \npolynomiale\n• Les formules restent identiques !\n• Prédiction : F = Xθ\n• Coût : J θ =\n1\n2m ൫Xθ − Y)T Xθ − Y\n• Gradient : grad J θ =\n1\nm XT Xθ − Y\n• Mise à jour : θ ← θ − δ ⋅ grad J θ\n• Aucune nouvelle équation à dériver ! Seule la composition de X et θ change."
+   }
+  ],
+  "scores": {
+   "faithfulness": 0.0,
+   "answer_relevancy": 0.774,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 8.8,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 11,
+  "chunk_size": 1000,
+  "question": "Combien de tokens et de types contient la phrase « le chat et le chien » ?",
+  "reference": "5 tokens et 4 types, car « le » se répète.",
+  "answer": "5 tokens, 4 types [1]",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 20"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "tokens types phrase le chat et le chien"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 20",
+    "text": "Tokenisation ( 1/3)\n• Définition : découper un texte en unités appelées tokens (mots, \nponctuation, nombres, sous-mots) ; toute erreur se propage aux étapes\nsuivantes\n• Token vs type : « le chat et le chien » compte 5 tokens mais 4 types (« le » \nse répète)\n• Approches : découpage sur les espaces (naïf), expressions régulières, \nrègles avec exceptions (spaCy), modèles appris\n• Français : élisions (l'homme), traits d'union (peut-être, donne-le-moi), \nmots composés (pomme de terre), abréviations (M., etc.), nombres (3,5)\n• Autres langues : chinois et japonais sans espaces, composés allemands, \nclitiques de l'arabe ; il faut segmenter\nNLP-Classique 20"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 29",
+    "text": "POS tagging (étiquetage morpho-syntaxique) : \nexemple (2/2)\n• Le    DET\n• chat  NOUN\n• mange VERB\n• la    DET\n• souris NOUN\nNLP-Classique 29"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 9",
+    "text": "NLP statistique : apprendre à partir des données\n• Exemple Bigrammes (3 phrases fil rouge)\n• P(chat | le) = 2/3\n• P(chien | le) = 1/3\n• P(boit | chat) = 1/2\n• P(mange | chat) = 1/2\nDonc P(« le chat boit ») = 1 × 2/3 × 1/2 = 1/3\nNLP-Classique 9"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 6",
+    "text": "NLP symbolique : Exemple de règles\nGrammaire :\nS  → GN GV\nGN → Det N\nGV → V GN\nLexique :\nDet: le   N: chat, lait V: boit\n« le chat boit le lait » ✓\nNLP-Classique 6"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 26",
+    "text": "Lemmatisation : exemple (2/2)\n• Formes → lemmes\n• mangeaient → manger\n• chevaux    → cheval\n• belles     → beau\n• suis       → être (VERB)\n• est        → être ou est (NOUN)\n• Code spaCy\n• nlp = spacy.load(\"fr_core_news_sm\")\n• doc = nlp(\"Les chevaux mangeaient\")\n• [t.lemma_ for t in doc]\n• # attendu : le, cheval, manger\nNLP-Classique 26"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.761,
+   "context_precision": 0.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 9.4,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 12,
+  "chunk_size": 1000,
+  "question": "Quelle est la différence entre le stemming et la lemmatisation ?",
+  "reference": "Le stemming supprime les suffixes par règles : il est très rapide mais approximatif et peut donner un non-mot. La lemmatisation utilise un lexique et l'analyse morphologique avec le POS : elle est plus lente mais plus fiable et donne un mot valide.",
+  "answer": "Stemming utilise des règles de suppression de suffixes pour obtenir une racine, qui peut ne pas être un mot valide [1]. La lemmatisation utilise un lexique et une analyse morphologique pour obtenir le lemme, un mot valide [1].",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 27"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "différence entre le stemming et la lemmatisation"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 27",
+    "text": "Difference entre lemmatisation et stemming\nStemming Lemmatisation\nMéthode Règles de suppression de suffixes Lexique + analyse morphologique + POS\nRésultat Racine, parfois non-mot Lemme, mot valide\nVitesse Très rapide Plus lent (nécessite le POS tagging)\nPrécision Approximative (sur- et sous- radicalisation) Plus fiable\nAmbiguïté Ne la gère pas La gère grâce au POS (« porte » nom ou verbe)\nRessources Aucune ou très peu Lexique et modèle par langue\nCas typique Recherche d'information, gros volumes Analyse linguistique, classification fine\nNLP-Classique 27"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 14",
+    "text": "Prétraitement et analyse du texte\n• Tokenisation et segmentation en phrases : découper le texte en \nunités.\n• Normalisation : casse, accents, suppression des stop words.\n• Stemming et lemmatisation : ramener les mots à une base \ncommune.\n• Correction orthographique : distance d'édition et modèle de langage.\nNLP-Classique 14"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 25",
+    "text": "Lemmatisation (1/2)\n• Définition : ramener une forme fléchie à son lemme, la forme du \ndictionnaire\n• Règles : verbe → infinitif, nom → singulier, adjectif → masculin\nsingulier\n• Ressources : lexique morphologique et étiquette POS, car « porte » \nou « est » sont ambigus\n• Outils : spaCy (fr_core_news_sm), Stanza, TreeTagger ; \nWordNetLemmatizer pour l'anglais\n• Choix : lemmatiser pour la lisibilité et la précision, stemmer pour la \nvitesse\nNLP-Classique 25"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 24",
+    "text": "Stemming , Exemple : outil NLTK (2/2)\n• from nltk.stem.snowball import FrenchStemmer\n• st = FrenchStemmer()\n• st.stem(\"mangeaient\")\n• stopwords.words(\"french\")\n• Sur-radicalisation (Porter)\n• university → univers\n• universe → univers\n• Deux sens distincts fusionnés\nNLP-Classique 24"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 23",
+    "text": "Stop words et stemming (1/2)\n• Stop words : mots grammaticaux très fréquents (le, de, et, un), \nenviron 150 dans les listes NLTK/spaCy en français\n• Utiles pour la classification et la recherche d'information : moins de \nbruit, index plus petit\n• Nuisibles pour la traduction, les n-grammes et la syntaxe ; attention \nà la négation : « pas » est souvent un stop word\n• Stemming : suppression de suffixes par règles (Porter pour l'anglais, \nSnowball pour le français)\n• Limites : sur-radicalisation, sous-radicalisation, racines qui ne sont\npas des mots\nNLP-Classique 23"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.963,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 11.7,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 13,
+  "chunk_size": 1000,
+  "question": "What accuracy does the most frequent tag baseline reach in POS tagging?",
+  "reference": "About 90%.",
+  "answer": "90% [1]",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 28"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "POS tagging most frequent tag baseline accuracy"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 28",
+    "text": "POS tagging (étiquetage morpho-syntaxique) \n(1/2)\n• Tâche : attribuer à chaque token sa catégorie grammaticale (17 \nétiquettes Universal POS)\n• Ambiguïté : « la » (DET ou PRON), « porte » (NOUN ou VERB)\n• Approches : baseline « étiquette la plus fréquente » ≈ 90 %, HMM + \nViterbi, CRF, modèles neuronaux au-dessus de 97 %\n• Évaluation : accuracy par token, séparée pour les mots inconnus ; \nmatrice de confusion (NOUN/PROPN)\n• Usages : lemmatisation, analyse syntaxique, NER, extraction\nNLP-Classique 28"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 29",
+    "text": "POS tagging (étiquetage morpho-syntaxique) : \nexemple (2/2)\n• Le    DET\n• chat  NOUN\n• mange VERB\n• la    DET\n• souris NOUN\nNLP-Classique 29"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 27",
+    "text": "Difference entre lemmatisation et stemming\nStemming Lemmatisation\nMéthode Règles de suppression de suffixes Lexique + analyse morphologique + POS\nRésultat Racine, parfois non-mot Lemme, mot valide\nVitesse Très rapide Plus lent (nécessite le POS tagging)\nPrécision Approximative (sur- et sous- radicalisation) Plus fiable\nAmbiguïté Ne la gère pas La gère grâce au POS (« porte » nom ou verbe)\nRessources Aucune ou très peu Lexique et modèle par langue\nCas typique Recherche d'information, gros volumes Analyse linguistique, classification fine\nNLP-Classique 27"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 15",
+    "text": "Analyse linguistique (étiquetage et structure)\n• POS tagging : catégorie grammaticale de chaque mot (HMM, CRF).\n• NER : repérer personnes, lieux, organisations, dates.\n• Analyse syntaxique : arbres de constituants (CFG, CYK, PCFG) ou de \ndépendances.\n• Désambiguïsation lexicale (WSD) : choisir le sens d'un mot selon le \ncontexte.\n• Résolution de coréférences : relier « Marie » à « elle ».\nNLP-Classique 15"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 21",
+    "text": "Tokenisation , exemple : outil spaCy\n(2/3) \n• Texte : Aujourd'hui, l'étudiant n'a pas mangé 3,5 kg.\n• split() : l'étudiant, n'a, pas, mangé, 3,5, kg.(ponctuation collée)\n• spaCy : l' | étudiant | n' | a | pas |mangé | 3,5 | kg | .\nNLP-Classique 21"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.407,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 9.2,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 14,
+  "chunk_size": 1000,
+  "question": "Comment fonctionne une forêt aléatoire (random forest) ?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "Comment fonctionne une forêt aléatoire (random forest)?"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 15",
+    "text": "L'Algorithme de Descente de Gradient\n• Vous êtes en haut d'une montagne dans le brouillard. Vous devez \ndescendre au refuge (minimum). Vous examinez le sol autour de vous pour \ntrouver la direction où la pente descend le plus fort, vous faites un pas dans \ncette direction, et vous recommencez jusqu'en bas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 23",
+    "text": "L’algorithme Itératif\n• On répète cette opération. Depuis un point ak bk :\n• On calcule le gradient grad f ak bk .\n• On se déplace dans la direction opposée −grad f ak bk d'un pas de taille δ (ou η, le taux \nd'apprentissage).\n• La formule de mise à jour est donc :\n• ak+1 bk+1 = ak bk − δ ⋅ grad f ak bk\n• Où :\n• ak bk est la position actuelle.\n• ak+1 bk+1 est la nouvelle position.\n• δ (ou α, ou η) est le pas ou taux d'apprentissage.\n• grad f ak bk est le gradient au point actuel."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 2",
+    "text": "catégories, mais peut prendre une infinité de valeurs dans un intervalle.\n• Exemples :\n• Estimer le prix d’un appartement en fonction de sa surface et de sa localisation.\n• Prédire l’âge d’une personne à partir de ses habitudes.\n• Anticiper la température de demain."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 16",
+    "text": "Les points clés de k-NN\nType de distance Formule Utilisation typique\nEuclidienne ෍ i=1\nn\n( xi − yi)² Pour classifier des arbres selon leurs coordonnées GPS, on utilise la distance euclidienne car la ligne droite représente bien la distance \nréelle dans un espace géographique sans obstacles.\nManhattan ෍\nI=1\nn\n|xi − yi|\nPour recommander un restaurant en ville avec des rues organisées en grille, on \nutilise la distance de Manhattan car on ne peut pas traverser les pâtés de maisons \nen diagonale.\nMinkowski (෍\ni=1\nn\n|xi − yi |p) ൗ1 p\nPour détecter une machine en surchauffe, on utilise la distance de Minkowski \navec p = 3 car si la température est très élevée, cette distance amplifie cet écart \npour mieux l'identifier comme anormal, alors qu'avec la distance euclidienne \nclassique, cet écart aurait moins de poids.\nHamming ෍\ni=1\nn\n1xi#yi\nDonnées qualitatives (ex. couleur, catégorie). Pour classifier des clients selon des"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 5",
+    "text": "Le modèle linéaire\nDans le cas d'une régression linéaire avec une seule variable (x), Le but est que la \nmachine trouve les valeurs de a et b qui permettent à la droite de passer le mieux possible à \ntravers le nuage de points."
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 9.7,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ },
+ {
+  "id": 15,
+  "chunk_size": 1000,
+  "question": "Qu'est-ce que le mécanisme d'attention dans un transformer ?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "mécanisme d'attention transformer"
+   ],
+   [
+    "list_documents",
+    ""
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 43",
+    "text": "Généralisation : régression \npolynomiale\n• Adaptation matricielle"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 24",
+    "text": "Stemming , Exemple : outil NLTK (2/2)\n• from nltk.stem.snowball import FrenchStemmer\n• st = FrenchStemmer()\n• st.stem(\"mangeaient\")\n• stopwords.words(\"french\")\n• Sur-radicalisation (Porter)\n• university → univers\n• universe → univers\n• Deux sens distincts fusionnés\nNLP-Classique 24"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 29",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Étape 2 : Appliquer la formule de mise à jour.\n• En itérant ces deux équations, le couple a b converge vers la solution \noptimale amin bmin ."
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 30",
+    "text": "NER (Named Entity Recognition) (1/3)\n• consiste à repérer dans un texte les mentions d'entités du monde \nréel et à leur attribuer un type.\n• Exemple :\n• Emmanuel Macron (PER) a visité Rabat (LOC) en octobre 2026 (DATE) \navec une délégation de Renault (ORG).\n• La NER fait deux choses à la fois :\n• Délimiter la mention (trouver où elle commence et où elle finit, par exemple \n« Emmanuel Macron » et non « Emmanuel » seul) ;\n• Typer la mention (personne, lieu, organisation, etc.).\nNLP-Classique 30"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 19",
+    "text": "Prétraitement en NLP : segmenter\n• Unicode : normaliser (NFC), attention aux accents composés\n• Phrases : le point est ambigu (« M. Dupont », « 3,5 »)\n• Tokens : espaces insuffisants ; élisions « l'homme », « aujourd'hui », \nmots composés\n• Regex : outil de base pour dates, e-mails, nombres\nNLP-Classique 19"
+   },
+   {
+    "label": "list of documents",
+    "text": "3 files:\n- Chapitre3_Régression_Linéaire.pdf\n- Chapitre5_KNN.pdf\n- NLP classique_partie_1.pdf"
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 12.2,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ },
+ {
+  "id": 16,
+  "chunk_size": 1000,
+  "question": "What is the capital of Australia?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "capital of Australia"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 32",
+    "text": "NER (Named Entity Recognition) (3/3)\n• Difficultés\n• Ambiguïté de type : « Orange » (entreprise, couleur ou ville), « Paris » (ville ou \npersonne).\n• Frontières : « Université de Rabat » ou « Rabat » seul ?\n• Entités imbriquées : « Université de Rabat » contient la localisation « Rabat ».\n• Entités inconnues : nouveaux noms d'entreprises ou de personnes absents des listes.\n• Variantes : « Macron », « E. Macron », « le président ».\n• Approches\n• Règles et gazetteers (listes de noms) : précis mais peu couvrants.\n• Modèles de séquence classiques : HMM, puis CRF, qui utilisent des traits comme la \nmajuscule, le préfixe, le POS et les mots voisins.\n• Modèles neuronaux : BiLSTM-CRF, puis Transformers (BERT), aujourd'hui les plus \nperformants.\nNLP-Classique 32"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 16",
+    "text": "Les points clés de k-NN\nType de distance Formule Utilisation typique\nEuclidienne ෍ i=1\nn\n( xi − yi)² Pour classifier des arbres selon leurs coordonnées GPS, on utilise la distance euclidienne car la ligne droite représente bien la distance \nréelle dans un espace géographique sans obstacles.\nManhattan ෍\nI=1\nn\n|xi − yi|\nPour recommander un restaurant en ville avec des rues organisées en grille, on \nutilise la distance de Manhattan car on ne peut pas traverser les pâtés de maisons \nen diagonale.\nMinkowski (෍\ni=1\nn\n|xi − yi |p) ൗ1 p\nPour détecter une machine en surchauffe, on utilise la distance de Minkowski \navec p = 3 car si la température est très élevée, cette distance amplifie cet écart \npour mieux l'identifier comme anormal, alors qu'avec la distance euclidienne \nclassique, cet écart aurait moins de poids.\nHamming ෍\ni=1\nn\n1xi#yi\nDonnées qualitatives (ex. couleur, catégorie). Pour classifier des clients selon des"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 17",
+    "text": "Les points clés de k-NN\n3. Le problème des échelles différentes\n• Dans l’exemple des alligators/crocodiles :\n• Largeur de gueule ≈ 0,2\n• Longueur du corps ≈ 3,0\n• Sans pré-traitement, la longueur domine le calcul de la distance. Le voisinage \nest alors déterminé quasi exclusivement par cette variable."
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 22",
+    "text": "Tokenisation : sous-mots (BPE, WordPiece) (3/3)\n• Problème : le vocabulaire de mots explose (Heaps) et les mots inconnus\nrestent inévitables ; solution : des unités entre caractère et mot\n• BPE : partir des caractères, puis fusionner à chaque itération la paire\nadjacente la plus fréquente ; k fusions donnent un vocabulaire de \n|caractères| + k\n• WordPiece (BERT) : fusion guidée par la vraisemblance, suffixe noté ##. \nUnigram / SentencePiece : on élague un grand vocabulaire ; l'espace\ndevient le symbole ▁\n• Byte-level BPE (GPT) : base de 256 octets, donc aucun mot hors \nvocabulaire\n• Compromis : petit vocabulaire, séquences longues ; grand vocabulaire, \nsparsité (souvent 30 000 à 100 000)\nNLP-Classique 22"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 11",
+    "text": "Exemple\n• On ajoute un nouvel animal dont on connait les caractéristiques mais pas \nl’espèce :\n• Nouveau : gueule = 0.19, longueur = 2.91"
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 10.2,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ },
+ {
+  "id": 1,
+  "chunk_size": 400,
+  "question": "Quelles sont les quatre étapes à suivre pour résoudre un problème d'apprentissage supervisé ?",
+  "reference": "Importer un dataset (features x et cible y), développer un modèle, développer une fonction coût, et développer un algorithme de minimisation.",
+  "answer": "1. Importer un dataset : Il doit contenir des caractéristiques (features, notées x) et une cible (target, notée y). [1]\n2. Développer un modèle : C'est la structure mathématique qui va apprendre à partir des données. [1]\n3. Développer une fonction coût : Elle mesure l'erreur entre les prédictions du modèle et la réalité. [3]\n4. Développer un algorithme de minimisation : Il sert à ajuster les paramètres du modèle pour réduire l'erreur au minimum. [3]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 3",
+   "[3] Chapitre3_Régression_Linéaire.pdf, page 3"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "quelles sont les quatre étapes à suivre pour résoudre un problème d'apprentissage supervisé"
+   ],
+   [
+    "search_documents",
+    "Quelles sont les étapes à suivre pour résoudre un problème d'apprentissage supervisé ?"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 3",
+    "text": "Les 4 étapes de l’apprentissage supervisé\nPour résoudre n'importe quel problème d'apprentissage supervisé, il est conseillé de \nsuivre systématiquement ces quatre étapes :\n1.Importer un dataset : Il doit contenir des caractéristiques (features, notées x) et une cible (target, \nnotée y).\n2.Développer un modèle : C'est la structure mathématique qui va apprendre à partir des données."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 2",
+    "text": "Contexte et problématique\n• Dans le champ de l'apprentissage artificiel, la classification et la régression constituent deux tâches \nfondamentales de l'apprentissage supervisé. \n1. La classification : prédire une catégorie\n• La classification consiste à attribuer une étiquette ou une classe à une observation. La sortie est discrète et appartient \nà un ensemble fini de catégories.\n• Exemples :"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 3",
+    "text": "3.Développer une fonction coût : Elle mesure l'erreur entre les prédictions du modèle et la réalité.\n4.Développer un algorithme de minimisation : Il sert à ajuster les paramètres du modèle pour \nréduire l'erreur au minimum."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 5",
+    "text": "Principe général du k-NN\n• « Dis-moi qui sont tes voisins, je te dirai qui tu es »\n• Type d’algorithme : Apprentissage supervisé\n• Phase d’apprentissage : Aucune phase d’apprentissage explicite – on \nmémorise l’ensemble des données d’entraînement.\n• Procédure pour classifier un nouveau point :\n• On identifie ses k plus proches voisins parmi les données connues.\n• On lui attribue :"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 7",
+    "text": "Fonctionnement pas à pas\n• Étapes de l’algorithme (classification)\n• Choisir une valeur pour *k*\n• Calculer la distance entre le nouveau point et tous les points déjà labellisés\n• Sélectionner les *k* points les plus proches\n• Compter les classes parmi ces *k* voisins\n• Attribuer au nouveau point la classe majoritaire\n• Note : En régression, on fait la moyenne des valeurs des *k* voisins."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 6",
+    "text": "Principe général du k-NN\n• L’algorithme des k plus proches voisins est un algorithme d’apprentissage \nsupervisé.\n• L’objectif de l’algorithme est de donner un label à des données.\n• On dispose de données labélisées qui servent à l’apprentissage et à la \nmesure de qualité des prédictions.\n• Une fois l’algorithme entrainé et testé on peut l’employer afin qu’il prédise"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.633,
+   "context_precision": 0.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 16.0,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 2,
+  "chunk_size": 400,
+  "question": "Pourquoi la méthode des moindres carrés pose-t-elle problème avec des millions de données ?",
+  "reference": "Elle devient très lente et gourmande en calculs, à cause des inversions de matrices.",
+  "answer": "La méthode des moindres carrés devient très lente et gourmande en calculs dès que le dataset contient des millions de données. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 10"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "problèmes méthode des moindres carrés millions de données"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 10",
+    "text": "(tangente horizontale). C'est une solution directe, mais elle devient très lente et gourmande en \ncalculs (inversions de matrices) dès que le dataset contient des millions de données."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "parce que cela correspond à la distance euclidienne en mathématiques.\n➔ Et on généralise pour tous les points \net on obtient la fonction coût ainsi:\n➔ J a, b =\n1\n2m σi=1 m ((f x i − y i )2)\n➔ On prend la moyenne de toutes les erreurs au carré \nsur les m exemples du dataset. En anglais,\non appelle cela le Mean Squared Error (MSE)."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 10",
+    "text": "L’algorithme de minimisation\n• La fonction coût J a généralement une forme de parabole. Le but de \nl'algorithme est de trouver le point le plus bas de cette courbe, là où l'erreur est \nminimale. Deux stratégies principales existent :\n1.La Méthode des Moindres Carrés : On cherche mathématiquement le point où la dérivée s'annule"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "Le modèle linéaire\n• Pour améliorer le modèle, la machine doit mesurer ses erreurs. \n• Si elle prédit un prix de 200 000 € pour un appartement qui en vaut 300 000 €, l'erreur est de 100 \n000 €.\n• La machine va donc mesurer l’erreur pour chaque point\n➔ (f x i − y i )2 On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.83,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 8.8,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 3,
+  "chunk_size": 400,
+  "question": "Que se passe-t-il si le pas de la descente de gradient est trop grand ?",
+  "reference": "On traverse la vallée et on remonte la pente opposée : on oscille d'un bord à l'autre sans jamais se stabiliser au minimum. C'est la divergence.",
+  "answer": "Vous faites un pas trop long. Au lieu d'arriver au centre, vous traversez la vallée et remontez la pente opposée, vous retrouvant sur une hauteur plus élevée. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre3_Régression_Linéaire.pdf, page 25"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "pas de la descente de gradient trop grand"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 25",
+    "text": "niveau concentriques.\n• Pas trop petit (δ faible) : Vous avancez à tout petits pas. La trajectoire est \ncorrecte, mais il vous faudra un temps infini pour arriver au centre. Les lignes de \nniveau sont traversées lentement.\n• Pas trop grand (δ élevé) : Vous faites un pas trop long. Au lieu d'arriver au centre, \nvous traversez la vallée et remontez la pente opposée, vous retrouvant sur une"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 19",
+    "text": "L’algorithme de descente de gradient\n• L'idée de l'algorithme est simple :\n• Partir d'un point initial quelconque a0 b0 .\n• Trouver la direction qui fait descendre la \"pente\" le plus rapidement.\n• Faire un petit pas dans cette direction pour arriver en a1 b1 .\n• Recommencer jusqu'à atteindre le fond."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "naturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 15",
+    "text": "L'Algorithme de Descente de Gradient\n• Vous êtes en haut d'une montagne dans le brouillard. Vous devez \ndescendre au refuge (minimum). Vous examinez le sol autour de vous pour \ntrouver la direction où la pente descend le plus fort, vous faites un pas dans \ncette direction, et vous recommencez jusqu'en bas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "L'Algorithme de Descente de Gradient\n• La Descente de Gradient est l'algorithme fondamental pour trouver le \nminimum d'une fonction de plusieurs variables. En apprentissage \nautomatique, on l'utilise pour minimiser la fonction de coût, ce qui revient à \ntrouver les meilleurs paramètres d'un modèle.\n• Imaginons une goutte d’eau en haut d’une colline. La goutte suivra"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.457,
+   "context_precision": 0.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 9.5,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 4,
+  "chunk_size": 400,
+  "question": "Pourquoi ajoute-t-on une colonne de 1 à la matrice X en régression linéaire ?",
+  "reference": "Pour gérer le biais b dans le modèle.",
+  "answer": "Pour gérer le biais b [2].",
+  "found": true,
+  "sources": [
+   "[2] Chapitre3_Régression_Linéaire.pdf, page 36"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "régression linéaire matrice X colonne de 1"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 5",
+    "text": "Le modèle linéaire\nDans le cas d'une régression linéaire avec une seule variable (x), Le but est que la \nmachine trouve les valeurs de a et b qui permettent à la droite de passer le mieux possible à \ntravers le nuage de points."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 36",
+    "text": "Représentation matricielle du modèle\n• La matrice des caractéristiques X\n• Pour appliquer le modèle à tous les exemples d'un coup, on construit une \nmatrice X qui contient toutes les données. Une astuce essentielle : on \najoute une colonne de 1 pour gérer le biais b.\n• Pour m exemples x 1 x 2 . . . x m :\n• Dimension : m × n + 1 ( ici m × 2)"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 43",
+    "text": "Généralisation : régression \npolynomiale\n• Adaptation matricielle"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 27",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Étape 1 : Calculer le gradient grad J a b .\n• Donc"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 26",
+    "text": "Application concrète : Régression \nlinéaire avec les paramètres a et b\n• Prenons un modèle de régression linéaire simple : y = ax + b. On cherche \nles paramètres a (pente) et b (ordonnée à l'origine) qui minimisent l'erreur.\n• La fonction de coût (souvent l'Erreur Quadratique Moyenne) est une \nfonction f a b que l'on note souvent J a b :"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.413,
+   "context_precision": 0.5,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 6.8,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 5,
+  "chunk_size": 400,
+  "question": "Why does the linear regression cost function use the square of the errors?",
+  "reference": "To avoid sign problems with negative errors, and because it corresponds to the Euclidean distance.",
+  "answer": "On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et parce que cela correspond à la distance euclidienne en mathématiques. [2]",
+  "found": true,
+  "sources": [
+   "[2] Chapitre3_Régression_Linéaire.pdf, page 8"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "linear regression cost function square errors"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "Le modèle linéaire\n• Pour améliorer le modèle, la machine doit mesurer ses erreurs. \n• Si elle prédit un prix de 200 000 € pour un appartement qui en vaut 300 000 €, l'erreur est de 100 \n000 €.\n• La machine va donc mesurer l’erreur pour chaque point\n➔ (f x i − y i )2 On utilise le carré des erreurs pour éviter les problèmes de signes (erreurs négatives) et"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 8",
+    "text": "parce que cela correspond à la distance euclidienne en mathématiques.\n➔ Et on généralise pour tous les points \net on obtient la fonction coût ainsi:\n➔ J a, b =\n1\n2m σi=1 m ((f x i − y i )2)\n➔ On prend la moyenne de toutes les erreurs au carré \nsur les m exemples du dataset. En anglais,\non appelle cela le Mean Squared Error (MSE)."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 26",
+    "text": "Application concrète : Régression \nlinéaire avec les paramètres a et b\n• Prenons un modèle de régression linéaire simple : y = ax + b. On cherche \nles paramètres a (pente) et b (ordonnée à l'origine) qui minimisent l'erreur.\n• La fonction de coût (souvent l'Erreur Quadratique Moyenne) est une \nfonction f a b que l'on note souvent J a b :"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 9",
+    "text": "Définition de la Fonction Coût\n• Notation : J a b\n• Calcul : On prend la moyenne de toutes les erreurs au carré sur les m \nexemples du dataset\n• En anglais : Mean Squared Error (MSE)\n• Point important : La fonction coût dépend uniquement des \nparamètres a et b, car le dataset (la réalité) ne peut pas être changé."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 28",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Remarque importante:\n• Pour notre fonction de coût :\n• Nous avons ajouté le 1/2 ,  pour simplifier les calculs \n• Nous avons donc:"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.574,
+   "context_precision": 0.5,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 7.2,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 6,
+  "chunk_size": 400,
+  "question": "Comment k-NN calcule-t-il sa prédiction pour un problème de régression ?",
+  "reference": "Il fait la moyenne (ou la médiane) des valeurs des k plus proches voisins.",
+  "answer": "La prédiction de k-NN pour un problème de régression est la moyenne (ou médiane) des valeurs des k voisins. [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 4"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "comment k-NN calcule-t-il sa prédiction pour un problème de régression"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 5",
+    "text": "Principe général du k-NN\n• « Dis-moi qui sont tes voisins, je te dirai qui tu es »\n• Type d’algorithme : Apprentissage supervisé\n• Phase d’apprentissage : Aucune phase d’apprentissage explicite – on \nmémorise l’ensemble des données d’entraînement.\n• Procédure pour classifier un nouveau point :\n• On identifie ses k plus proches voisins parmi les données connues.\n• On lui attribue :"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 6",
+    "text": "Principe général du k-NN\n• L’algorithme des k plus proches voisins est un algorithme d’apprentissage \nsupervisé.\n• L’objectif de l’algorithme est de donner un label à des données.\n• On dispose de données labélisées qui servent à l’apprentissage et à la \nmesure de qualité des prédictions.\n• Une fois l’algorithme entrainé et testé on peut l’employer afin qu’il prédise"
+   }
+  ],
+  "scores": {
+   "faithfulness": 0.667,
+   "answer_relevancy": 0.922,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 11.0,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 7,
+  "chunk_size": 400,
+  "question": "Pourquoi faut-il éviter une valeur paire de k dans k-NN ?",
+  "reference": "Parce qu'une valeur paire produit des ex-aequos.",
+  "answer": "Une valeur paire produit des ex-aequos [1].",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 14"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "raisons pour lesquelles éviter une valeur paire de k dans k-NN"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 14",
+    "text": "Les points clés de k-NN\n1. Choix de la valeur de k\n• On peut choisir la valeur que l’on veut mais …\n• Une valeur paire produit des ex-aequos,\n• Une valeur trop faible va rendre le résultat sensible au bruit,\n• Une valeur trop grande risque de faire sortir des classes.(le risque de regrouper des \nchoses qui n'ont rien à voir entre elles.)"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "• « Le caractère d’un point est déterminé par celui de ses voisins »\n(Fix & Hodges, 1951 – Cover & Hart, 1960)\n• Cette dualité fait du k-NN un algorithme particulièrement variable, même si \nson usage reste plus fréquent en classification."
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.0,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 9.2,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 8,
+  "chunk_size": 400,
+  "question": "Dans l'exemple des crocodiles et des alligators avec k=3, quelle espèce est attribuée au nouvel animal ?",
+  "reference": "Alligator : les trois voisins les plus proches sont tous des alligators.",
+  "answer": "alligator [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 13"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "crocodiles alligators k=3 new animal species"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 13",
+    "text": "À quelle espèce appartient-il ?\n• Choisissons k=3, on ne conserve que les trois animaux les plus proches de notre \nnouvel animal :\n• La classe majoritaire est alligator, et c’est celle qu’on attribue à notre \nnouvel animal.\ndistance classe\n0.072 alligator\n0.310 alligator\n0.482 alligator"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 10",
+    "text": "Exemple\n• On considère deux espèces, les crocodiles et les alligators.\n• On a des raisons de supposer qu’on peut les distinguer en mesurant \nla largeur de leur gueule et la longueur de leur corps.\ngueule longueur classe\n0.17 2.84 alligator\n0.24 3.82 alligator\n0.24 3.39 alligator\n0.2 2.60 alligator\n0.25 4.21 crocodile\n0.47 4.64 crocodile\n0.47 4.48 crocodile\n0.49 4.9 crocodile\n0.46 4.08 crocodile"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 12",
+    "text": "À quelle espèce appartient-il ?\n• On complète les données précédentes avec la distance séparant cet \nanimal des précédents.\n• On emploie ici une distance Euclidienne usuelle :\n• AB = xB − xA 2 + (yB − yA)² distance classe\n0.072 alligator\n0.911 alligator\n0.482 alligator\n0.310 alligator\n1.301 crocodile\n1.752 crocodile\n1.594 crocodile\n2.012 crocodile\n1.200 crocodile"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 17",
+    "text": "Les points clés de k-NN\n3. Le problème des échelles différentes\n• Dans l’exemple des alligators/crocodiles :\n• Largeur de gueule ≈ 0,2\n• Longueur du corps ≈ 3,0\n• Sans pré-traitement, la longueur domine le calcul de la distance. Le voisinage \nest alors déterminé quasi exclusivement par cette variable."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 11",
+    "text": "Exemple\n• On ajoute un nouvel animal dont on connait les caractéristiques mais pas \nl’espèce :\n• Nouveau : gueule = 0.19, longueur = 2.91"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.507,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 6.9,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 9,
+  "chunk_size": 400,
+  "question": "What are the drawbacks of the k-NN algorithm?",
+  "reference": "It is slow at prediction time, must store all the data, is sensitive to the scale of the data and to noise, works badly in high dimension, and depends strongly on the choice of k.",
+  "answer": "Lent pour faire des prédictions [1]\nStocke toutes les données [1]\nSensible à l'échelle des données [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 20"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "drawbacks of k-NN algorithm"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 20",
+    "text": "Inconvénients de k-NN\nInconvénient Explication simple\nLent pour faire des \nprédictions\nPour classer un nouveau point, il faut calculer sa \ndistance avec TOUS les points connus. Plus il y a de \ndonnées, plus c'est long\nStocke toutes les données Il faut garder en mémoire tout le jeu de données, ce qui peut poser problème si le jeu est énorme\nSensible à l'échelle des \ndonnées"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 19",
+    "text": "Avantages de k-NN\nAvantage Explication \nTrès simple à comprendre Pas besoin de maths compliquées : \"un point est comme ses voisins\"\nPas d'apprentissage\nOn ne fait rien pendant la phase \nd'entraînement, on se contente de \nmémoriser les données\nAucune hypothèse sur les données\nContrairement à d'autres algorithmes, on \nne suppose pas que les données suivent \nune forme particulière (comme une ligne"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "• « Le caractère d’un point est déterminé par celui de ses voisins »\n(Fix & Hodges, 1951 – Cover & Hart, 1960)\n• Cette dualité fait du k-NN un algorithme particulièrement variable, même si \nson usage reste plus fréquent en classification."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 4",
+    "text": "k-NN : une méthode non paramétrique \nbasée sur les instances\n• Contrairement aux approches paramétriques qui cherchent à inférer une \nfonction sous-jacente, le k-NN conserve tous les exemples et décide \npar comparaison directe.\n• Classification : vote majoritaire des k voisins\n• Régression : moyenne (ou médiane) des valeurs des k voisins"
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 14",
+    "text": "Les points clés de k-NN\n1. Choix de la valeur de k\n• On peut choisir la valeur que l’on veut mais …\n• Une valeur paire produit des ex-aequos,\n• Une valeur trop faible va rendre le résultat sensible au bruit,\n• Une valeur trop grande risque de faire sortir des classes.(le risque de regrouper des \nchoses qui n'ont rien à voir entre elles.)"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.32,
+   "context_precision": 0.7,
+   "context_recall": 0.8
+  },
+  "judge_errors": {},
+  "latency_s": 7.7,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 10,
+  "chunk_size": 400,
+  "question": "Quelle est la formule de la normalisation min-max ?",
+  "reference": "x_norm = (x - x_min) / (x_max - x_min).",
+  "answer": "xnorm = x − xmin xmax − xmin [1]",
+  "found": true,
+  "sources": [
+   "[1] Chapitre5_KNN.pdf, page 18"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "formule de la normalisation min-max"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre5_KNN.pdf, page 18",
+    "text": "Les points clés de k-NN\n4. La normalisation : donner le même poids à chaque variable\n• Objectif : Ramener toutes les variables dans une échelle comparable (souvent [0, 1] \nou moyenne 0 / écart-type 1).\n• Méthode min-max (normalisation) :\nxnorm = x − xmin xmax − xmin\n• Méthode de standardisation (Z-score) :\nxstd = x − μ σ\n• Avec :\n• x = la valeur d'origine"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "naturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 18",
+    "text": "Prétraitement en NLP\n• Segmenter\n• Normaliser\nNLP-Classique 18"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 29",
+    "text": "Application Concrète : Régression \nLinéaire avec les paramètres a et b\n• Étape 2 : Appliquer la formule de mise à jour.\n• En itérant ces deux équations, le couple a b converge vers la solution \noptimale amin bmin ."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 18",
+    "text": "L’algorithme de descente de gradient\n• Figure (e). On itère le processus pour obtenir une suite de points (ak, bk) \npour lesquels f prend des valeurs de plus en plus petites.\n• Figure (f). On choisit de s’arrêter (selon une condition préalablement \nétablie) et on obtient une valeur approchée (an, bn) du point (amin, bmin) \nen lequel f atteint son minimum."
+   }
+  ],
+  "scores": {
+   "faithfulness": 0.0,
+   "answer_relevancy": 0.774,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 8.5,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 11,
+  "chunk_size": 400,
+  "question": "Combien de tokens et de types contient la phrase « le chat et le chien » ?",
+  "reference": "5 tokens et 4 types, car « le » se répète.",
+  "answer": "5 tokens, 4 types [1]",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 20"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "tokens types phrase le chat et le chien"
+   ],
+   [
+    "calculator",
+    "5 + 4"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 20",
+    "text": "Tokenisation ( 1/3)\n• Définition : découper un texte en unités appelées tokens (mots, \nponctuation, nombres, sous-mots) ; toute erreur se propage aux étapes\nsuivantes\n• Token vs type : « le chat et le chien » compte 5 tokens mais 4 types (« le » \nse répète)\n• Approches : découpage sur les espaces (naïf), expressions régulières, \nrègles avec exceptions (spaCy), modèles appris"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 29",
+    "text": "POS tagging (étiquetage morpho-syntaxique) : \nexemple (2/2)\n• Le    DET\n• chat  NOUN\n• mange VERB\n• la    DET\n• souris NOUN\nNLP-Classique 29"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 9",
+    "text": "NLP statistique : apprendre à partir des données\n• Exemple Bigrammes (3 phrases fil rouge)\n• P(chat | le) = 2/3\n• P(chien | le) = 1/3\n• P(boit | chat) = 1/2\n• P(mange | chat) = 1/2\nDonc P(« le chat boit ») = 1 × 2/3 × 1/2 = 1/3\nNLP-Classique 9"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 6",
+    "text": "NLP symbolique : Exemple de règles\nGrammaire :\nS  → GN GV\nGN → Det N\nGV → V GN\nLexique :\nDet: le   N: chat, lait V: boit\n« le chat boit le lait » ✓\nNLP-Classique 6"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 26",
+    "text": "Lemmatisation : exemple (2/2)\n• Formes → lemmes\n• mangeaient → manger\n• chevaux    → cheval\n• belles     → beau\n• suis       → être (VERB)\n• est        → être ou est (NOUN)\n• Code spaCy\n• nlp = spacy.load(\"fr_core_news_sm\")\n• doc = nlp(\"Les chevaux mangeaient\")\n• [t.lemma_ for t in doc]\n• # attendu : le, cheval, manger\nNLP-Classique 26"
+   },
+   {
+    "label": "calculator",
+    "text": "5 + 4 = 9"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.761,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 17.7,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 12,
+  "chunk_size": 400,
+  "question": "Quelle est la différence entre le stemming et la lemmatisation ?",
+  "reference": "Le stemming supprime les suffixes par règles : il est très rapide mais approximatif et peut donner un non-mot. La lemmatisation utilise un lexique et l'analyse morphologique avec le POS : elle est plus lente mais plus fiable et donne un mot valide.",
+  "answer": "Stemming utilise des règles de suppression de suffixes pour obtenir une racine, qui peut ne pas être un mot valide [1]. La lemmatisation utilise un lexique et une analyse morphologique pour obtenir le lemme, un mot valide [1]. La lemmatisation est plus précise et gère les ambiguïtés grâce au POS tagging [1].",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 27"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "différence entre le stemming et la lemmatisation"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 27",
+    "text": "Difference entre lemmatisation et stemming\nStemming Lemmatisation\nMéthode Règles de suppression de suffixes Lexique + analyse morphologique + POS\nRésultat Racine, parfois non-mot Lemme, mot valide\nVitesse Très rapide Plus lent (nécessite le POS tagging)\nPrécision Approximative (sur- et sous- radicalisation) Plus fiable\nAmbiguïté Ne la gère pas La gère grâce au POS (« porte » nom ou verbe)"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 14",
+    "text": "Prétraitement et analyse du texte\n• Tokenisation et segmentation en phrases : découper le texte en \nunités.\n• Normalisation : casse, accents, suppression des stop words.\n• Stemming et lemmatisation : ramener les mots à une base \ncommune.\n• Correction orthographique : distance d'édition et modèle de langage.\nNLP-Classique 14"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 25",
+    "text": "WordNetLemmatizer pour l'anglais\n• Choix : lemmatiser pour la lisibilité et la précision, stemmer pour la \nvitesse\nNLP-Classique 25"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 24",
+    "text": "Stemming , Exemple : outil NLTK (2/2)\n• from nltk.stem.snowball import FrenchStemmer\n• st = FrenchStemmer()\n• st.stem(\"mangeaient\")\n• stopwords.words(\"french\")\n• Sur-radicalisation (Porter)\n• university → univers\n• universe → univers\n• Deux sens distincts fusionnés\nNLP-Classique 24"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 25",
+    "text": "Lemmatisation (1/2)\n• Définition : ramener une forme fléchie à son lemme, la forme du \ndictionnaire\n• Règles : verbe → infinitif, nom → singulier, adjectif → masculin\nsingulier\n• Ressources : lexique morphologique et étiquette POS, car « porte » \nou « est » sont ambigus\n• Outils : spaCy (fr_core_news_sm), Stanza, TreeTagger ; \nWordNetLemmatizer pour l'anglais"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.963,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 12.3,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 13,
+  "chunk_size": 400,
+  "question": "What accuracy does the most frequent tag baseline reach in POS tagging?",
+  "reference": "About 90%.",
+  "answer": "90% [1]",
+  "found": true,
+  "sources": [
+   "[1] NLP classique_partie_1.pdf, page 28"
+  ],
+  "tools": [
+   [
+    "search_documents",
+    "POS tagging most frequent tag baseline accuracy"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 28",
+    "text": "POS tagging (étiquetage morpho-syntaxique) \n(1/2)\n• Tâche : attribuer à chaque token sa catégorie grammaticale (17 \nétiquettes Universal POS)\n• Ambiguïté : « la » (DET ou PRON), « porte » (NOUN ou VERB)\n• Approches : baseline « étiquette la plus fréquente » ≈ 90 %, HMM + \nViterbi, CRF, modèles neuronaux au-dessus de 97 %\n• Évaluation : accuracy par token, séparée pour les mots inconnus ;"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 29",
+    "text": "POS tagging (étiquetage morpho-syntaxique) : \nexemple (2/2)\n• Le    DET\n• chat  NOUN\n• mange VERB\n• la    DET\n• souris NOUN\nNLP-Classique 29"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 15",
+    "text": "Analyse linguistique (étiquetage et structure)\n• POS tagging : catégorie grammaticale de chaque mot (HMM, CRF).\n• NER : repérer personnes, lieux, organisations, dates.\n• Analyse syntaxique : arbres de constituants (CFG, CYK, PCFG) ou de \ndépendances.\n• Désambiguïsation lexicale (WSD) : choisir le sens d'un mot selon le \ncontexte.\n• Résolution de coréférences : relier « Marie » à « elle »."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "naturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 27",
+    "text": "Difference entre lemmatisation et stemming\nStemming Lemmatisation\nMéthode Règles de suppression de suffixes Lexique + analyse morphologique + POS\nRésultat Racine, parfois non-mot Lemme, mot valide\nVitesse Très rapide Plus lent (nécessite le POS tagging)\nPrécision Approximative (sur- et sous- radicalisation) Plus fiable\nAmbiguïté Ne la gère pas La gère grâce au POS (« porte » nom ou verbe)"
+   }
+  ],
+  "scores": {
+   "faithfulness": 1.0,
+   "answer_relevancy": 0.407,
+   "context_precision": 1.0,
+   "context_recall": 1.0
+  },
+  "judge_errors": {},
+  "latency_s": 8.7,
+  "answerable": true,
+  "page_retrieved": true,
+  "page_cited": true
+ },
+ {
+  "id": 14,
+  "chunk_size": 400,
+  "question": "Comment fonctionne une forêt aléatoire (random forest) ?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "Comment fonctionne une forêt aléatoire (random forest)?"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 7",
+    "text": "➔leur attribue souvent des valeurs aléatoires, \n➔ce qui donne une droite mal placée \npar rapport aux points."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 15",
+    "text": "L'Algorithme de Descente de Gradient\n• Vous êtes en haut d'une montagne dans le brouillard. Vous devez \ndescendre au refuge (minimum). Vous examinez le sol autour de vous pour \ntrouver la direction où la pente descend le plus fort, vous faites un pas dans \ncette direction, et vous recommencez jusqu'en bas."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 23",
+    "text": "L’algorithme Itératif\n• On répète cette opération. Depuis un point ak bk :\n• On calcule le gradient grad f ak bk .\n• On se déplace dans la direction opposée −grad f ak bk d'un pas de taille δ (ou η, le taux \nd'apprentissage).\n• La formule de mise à jour est donc :\n• ak+1 bk+1 = ak bk − δ ⋅ grad f ak bk\n• Où :\n• ak bk est la position actuelle.\n• ak+1 bk+1 est la nouvelle position."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 25",
+    "text": "ligne de niveau plus haute que la précédente.\n• Conséquence : Vous commencez à osciller d'un bord à l'autre de la vallée, sans jamais \nvous stabiliser au minimum. C'est la divergence."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "naturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 8.4,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ },
+ {
+  "id": 15,
+  "chunk_size": 400,
+  "question": "Qu'est-ce que le mécanisme d'attention dans un transformer ?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "mécanisme d'attention transformer"
+   ],
+   [
+    "list_documents",
+    ""
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 17",
+    "text": "gradient en (a1, b1), on se dirige dans cette nouvelle direction pour obtenir \nun point (a2, b2)"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 17",
+    "text": "importantes.\n• Traduction automatique statistique : modèles à base de phrases, avant les \nmodèles neuronaux.\n• Systèmes de questions-réponses et de dialogue à base de règles ou de \npatrons.\nNLP-Classique 17"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 43",
+    "text": "Généralisation : régression \npolynomiale\n• Adaptation matricielle"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 30",
+    "text": "« Emmanuel Macron » et non « Emmanuel » seul) ;\n• Typer la mention (personne, lieu, organisation, etc.).\nNLP-Classique 30"
+   },
+   {
+    "label": "NLP classique_partie_1.pdf, page 24",
+    "text": "Stemming , Exemple : outil NLTK (2/2)\n• from nltk.stem.snowball import FrenchStemmer\n• st = FrenchStemmer()\n• st.stem(\"mangeaient\")\n• stopwords.words(\"french\")\n• Sur-radicalisation (Porter)\n• university → univers\n• universe → univers\n• Deux sens distincts fusionnés\nNLP-Classique 24"
+   },
+   {
+    "label": "list of documents",
+    "text": "3 files:\n- Chapitre3_Régression_Linéaire.pdf\n- Chapitre5_KNN.pdf\n- NLP classique_partie_1.pdf"
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 11.6,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ },
+ {
+  "id": 16,
+  "chunk_size": 400,
+  "question": "What is the capital of Australia?",
+  "reference": null,
+  "answer": "Je ne sais pas : les documents ne contiennent pas la réponse. / I don't know: the documents don't contain the answer.",
+  "found": false,
+  "sources": [],
+  "tools": [
+   [
+    "search_documents",
+    "capital of Australia"
+   ]
+  ],
+  "contexts": [
+   {
+    "label": "NLP classique_partie_1.pdf, page 32",
+    "text": "NER (Named Entity Recognition) (3/3)\n• Difficultés\n• Ambiguïté de type : « Orange » (entreprise, couleur ou ville), « Paris » (ville ou \npersonne).\n• Frontières : « Université de Rabat » ou « Rabat » seul ?\n• Entités imbriquées : « Université de Rabat » contient la localisation « Rabat ».\n• Entités inconnues : nouveaux noms d'entreprises ou de personnes absents des listes."
+   },
+   {
+    "label": "Chapitre5_KNN.pdf, page 16",
+    "text": "Les points clés de k-NN\nType de distance Formule Utilisation typique\nEuclidienne ෍ i=1\nn\n( xi − yi)² Pour classifier des arbres selon leurs coordonnées GPS, on utilise la distance euclidienne car la ligne droite représente bien la distance \nréelle dans un espace géographique sans obstacles.\nManhattan ෍\nI=1\nn\n|xi − yi|\nPour recommander un restaurant en ville avec des rues organisées en grille, on"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 7",
+    "text": "➔leur attribue souvent des valeurs aléatoires, \n➔ce qui donne une droite mal placée \npar rapport aux points."
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 17",
+    "text": "gradient en (a1, b1), on se dirige dans cette nouvelle direction pour obtenir \nun point (a2, b2)"
+   },
+   {
+    "label": "Chapitre3_Régression_Linéaire.pdf, page 14",
+    "text": "naturellement la ligne de plus grande pente pour arriver au point le plus \nbas."
+   }
+  ],
+  "scores": {},
+  "judge_errors": {},
+  "latency_s": 7.8,
+  "answerable": false,
+  "page_retrieved": null,
+  "page_cited": null
+ }
+]

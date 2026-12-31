@@ -1,0 +1,18 @@
+{
+ "faithfulness": {
+  "good": 1.0,
+  "bad": 0.0
+ },
+ "answer_relevancy": {
+  "good": 0.877,
+  "bad": 0.247
+ },
+ "context_precision": {
+  "good": 1.0,
+  "bad": 0.5
+ },
+ "context_recall": {
+  "good": 1.0,
+  "bad": 0.0
+ }
+}

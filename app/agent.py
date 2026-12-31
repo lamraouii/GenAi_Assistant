@@ -101,6 +101,7 @@ class AgentAnswer:
     sources: list[str] = field(default_factory=list)
     tools: list[tuple[str, str]] = field(default_factory=list)
     found: bool = True
+    evidence: list[Evidence] = field(default_factory=list)  # all tool results, for the evaluation
 
 
 def calculations_used(reply: str, evidence: list[Evidence]) -> list[int]:
@@ -245,7 +246,7 @@ def ask(agent, question: str, callbacks: list | None = None) -> AgentAnswer:
         # Second safety net: LangGraph itself stops a graph that runs too many nodes.
         {"recursion_limit": 2 * config.MAX_TOOL_CALLS + 5, "callbacks": callbacks},
     )
-    return AgentAnswer(final["text"], final["sources"], final["calls"], final["found"])
+    return AgentAnswer(final["text"], final["sources"], final["calls"], final["found"], final["evidence"])
 
 
 def main() -> int:
