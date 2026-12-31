@@ -205,7 +205,7 @@ tests/
 ### 2026-12-31, step 7
 **Use a hosted model:** in `.env`, set `CHAT_PROVIDER=hosted`, `HOSTED_BASE_URL`, `HOSTED_MODEL`, `HOSTED_API_KEY` and the two prices (see `.env.example`), then restart the API. Back to local: `CHAT_PROVIDER=ollama`.
 
-**Results:** 95 unit tests pass. Local mode: `scripts.check_ui` OK (28.6 s, 2163 + 68 tokens, cost 0). **Hosted mode is UNTESTED with a real provider** (no key given). Its code was run against Ollama's OpenAI-compatible address (`http://localhost:11434/v1`, dummy key, invented prices 1 and 2): calculator and search questions both worked, tokens were counted and the cost was right. The empty page was also checked in a real browser (headless Edge screenshot).
+**Results:** 95 unit tests pass. Local mode: `scripts.check_ui` OK (28.6 s, 2163 + 68 tokens, cost 0). **Hosted mode is UNTESTED with a real provider** (no key given). Its code was run against Ollama's OpenAI-compatible address (`http://localhost:11434/v1`, dummy key, invented prices 1 and 2): calculator and search questions both worked, tokens were counted and the cost was right. The page was also driven in a real browser (headless Edge, local mode): a calculator question typed in the chat box showed the answer, source, time, tokens and $0. Upload was not tried in the browser, only through `check_ui`.
 
 **Decisions**
 - Hosted mode uses `langchain-openai` for any OpenAI-compatible API. The agent needs JSON schema output, so the provider and model must support it. LangChain recommends its provider-specific packages for non-OpenAI providers; not used here, to keep one integration.
