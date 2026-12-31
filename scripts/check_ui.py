@@ -1,4 +1,4 @@
-"""Step 6 check: the real page uploads a file to the real API, then asks about it.
+"""Check: the real page uploads a file to the real API, then asks about it.
 
 Start the API first, then run from the project root: .venv\\Scripts\\python -m scripts.check_ui
 The test file is removed at the end and the index is updated again.

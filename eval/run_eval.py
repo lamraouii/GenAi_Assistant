@@ -1,4 +1,4 @@
-"""Step 8: run the questions through the real agent for two chunk sizes, then score the answers.
+"""Run the questions through the real agent for two chunk sizes, then score the answers.
 
 Run from the project root (pip install -r requirements-eval.txt first):
     .venv\\Scripts\\python -m eval.run_eval                 everything, resumes where it stopped

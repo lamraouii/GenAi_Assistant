@@ -1,4 +1,4 @@
-"""Step 4 check: does the agent pick the right tool for each kind of question?
+"""Check: does the agent pick the right tool for each kind of question?
 
 Run from the project root: .venv\\Scripts\\python -m scripts.check_agent
 Add question numbers to run only those, for example: -m scripts.check_agent 2 6

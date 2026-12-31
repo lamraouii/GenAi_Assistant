@@ -5,4 +5,4 @@ data/
 __pycache__/
 *.pyc
 .pytest_cache/
-.claude/settings.local.json
+eval/results/results.json

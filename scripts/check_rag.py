@@ -1,4 +1,4 @@
-"""Step 3 check: questions with and without an answer in the course PDFs.
+"""Check: questions with and without an answer in the course PDFs.
 
 Run from the project root: .venv\\Scripts\\python -m scripts.check_rag
 It checks the cited page and the refusals. Read the answers yourself to judge the content.

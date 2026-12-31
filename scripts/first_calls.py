@@ -1,4 +1,4 @@
-"""Step 1 check: one chat answer, one embedding, one Qdrant connection.
+"""Check: one chat answer, one embedding, one Qdrant connection.
 
 Run from the project root: .venv\\Scripts\\python -m scripts.first_calls
 """
