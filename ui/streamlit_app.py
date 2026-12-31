@@ -41,9 +41,11 @@ def show(message: dict) -> None:
                 st.text(source)  # plain text: * and _ in names or calculations stay visible
         tools = ", ".join(call["tool"] for call in result["tools"]) or "none"
         tokens = result["tokens"]
+        cost = result["cost_usd"]
+        price = "cost unknown (no price set)" if cost is None else f"\\${cost:.5f}" if cost else "\\$0"
         st.caption(
             f"{result['latency_ms'] / 1000:.1f} s · {tokens['input']} tokens in, "
-            f"{tokens['output']} out · tools: {tools}"
+            f"{tokens['output']} out · {price} · tools: {tools} · {result['model']}"
         )
 
 

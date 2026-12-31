@@ -4,6 +4,7 @@ from threading import Lock
 from types import SimpleNamespace
 
 import httpx
+import openai
 import pytest
 from fastapi.testclient import TestClient
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
@@ -14,7 +15,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from app import config
 from app.agent import build_agent
-from app.api import app, get_services
+from app.api import Tokens, app, cost_usd, get_services
 
 
 class FakeEmbedder:
@@ -51,6 +52,8 @@ def fake_services(replies=()):
 @pytest.fixture
 def api(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DOCS_DIR", tmp_path)
+    monkeypatch.setattr(config, "CHAT_PROVIDER", "ollama")  # whatever .env says
+    monkeypatch.setattr(config, "CHAT_MODEL", "qwen")
     (tmp_path / "chat.txt").write_text("Le chat dort. " * 5, encoding="utf-8")
 
     def start(services):
@@ -100,7 +103,7 @@ def test_chat_counts_tokens_of_decisions_and_answer(api, caplog):
     assert body == {
         "answer": "Il dort [1].", "found": True, "sources": ["[1] chat.txt"],
         "tools": [{"tool": "search_documents", "input": "chat"}],
-        "tokens": {"input": 300, "output": 30},
+        "tokens": {"input": 300, "output": 30}, "model": "qwen", "cost_usd": 0.0,
     }
     assert "POST /chat -> 200" in caplog.text and "tokens=300+30" in caplog.text
 
@@ -175,3 +178,32 @@ def test_upload_is_undone_when_ollama_is_down(api, tmp_path):
     services.ingest_embedder = SimpleNamespace(embed_query=fail)
     assert send(api(services), "new.txt").status_code == 503
     assert not (tmp_path / "new.txt").exists()
+
+
+def test_hosted_cost(monkeypatch):
+    monkeypatch.setattr(config, "CHAT_PROVIDER", "hosted")
+    monkeypatch.setattr(config, "HOSTED_PRICE_INPUT", 2.0)
+    monkeypatch.setattr(config, "HOSTED_PRICE_OUTPUT", 10.0)
+    assert cost_usd(Tokens(input=1000, output=100)) == pytest.approx(0.003)
+    monkeypatch.setattr(config, "HOSTED_PRICE_OUTPUT", None)
+    assert cost_usd(Tokens(input=1000, output=100)) is None  # unknown, not free
+
+
+REQUEST = httpx.Request("POST", "https://example.test")
+
+
+@pytest.mark.parametrize("error, text", [
+    (openai.AuthenticationError("key sk-secret", response=httpx.Response(401, request=REQUEST), body=None), "API key"),
+    (openai.RateLimitError("slow", response=httpx.Response(429, request=REQUEST), body=None), "rate limit"),
+    (openai.NotFoundError("no model", response=httpx.Response(404, request=REQUEST), body=None), "HOSTED_MODEL"),
+    (openai.APITimeoutError(REQUEST), "not reachable"),
+])
+def test_hosted_errors_are_clear_and_hide_the_key(api, caplog, error, text):
+    services = fake_services()
+
+    def fail(*args):
+        raise error
+    services.agent = SimpleNamespace(invoke=fail)
+    response = api(services).post("/chat", json={"question": "Bonjour"})
+    assert response.status_code == 503 and text in response.json()["detail"]
+    assert "sk-secret" not in response.text + caplog.text

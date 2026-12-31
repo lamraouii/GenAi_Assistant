@@ -10,6 +10,7 @@ RESULT = {
     "answer": "Il dort [1].", "found": True, "sources": ["[1] chat.txt, page 2"],
     "tools": [{"tool": "search_documents", "input": "chat"}],
     "latency_ms": 1500, "tokens": {"input": 300, "output": 30},
+    "model": "qwen", "cost_usd": 0.0,
 }
 
 
@@ -36,7 +37,14 @@ def test_chat_shows_answer_sources_latency_and_tokens(page):
     assert [m.name for m in at.chat_message] == ["user", "assistant"]
     assert "Il dort [1]." in [m.value for m in at.markdown]
     assert [t.value for t in at.text] == ["[1] chat.txt, page 2"]
-    assert "1.5 s · 300 tokens in, 30 out · tools: search_documents" in [c.value for c in at.caption]
+    assert r"1.5 s · 300 tokens in, 30 out · \$0 · tools: search_documents · qwen" in [c.value for c in at.caption]
+
+
+@pytest.mark.parametrize("cost, text", [(0.00123, r"\$0.00123"), (None, "cost unknown")])
+def test_hosted_cost_is_shown(page, cost, text):
+    at, _ = page(httpx.Response(200, json=RESULT | {"cost_usd": cost}))
+    at.chat_input[0].set_value("Que fait le chat ?").run()
+    assert not at.exception and text in at.caption[-1].value
 
 
 @pytest.mark.parametrize("reply, text", [

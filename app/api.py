@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_ollama import OllamaEmbeddings
 from ollama import ResponseError
+from openai import APIConnectionError, AuthenticationError, OpenAIError, RateLimitError
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
@@ -50,7 +51,10 @@ class Services:
         names = {m["name"].removesuffix(":latest") for m in httpx.get(
             f"{config.OLLAMA_BASE_URL}/api/tags", timeout=5
         ).raise_for_status().json()["models"]}
-        missing = {config.CHAT_MODEL, config.EMBED_MODEL} - names
+        needed = {config.EMBED_MODEL}
+        if config.CHAT_PROVIDER == "ollama":
+            needed.add(config.CHAT_MODEL)
+        missing = needed - names
         if missing:
             raise RuntimeError(f"model not installed: {', '.join(sorted(missing))}")
 
@@ -77,6 +81,8 @@ class ChatResponse(BaseModel):
     tools: list[ToolCall]
     latency_ms: int = Field(description="includes waiting for another request to finish")
     tokens: Tokens
+    model: str
+    cost_usd: float | None = Field(description="0 for a local model, null when no price is set")
 
 
 class IngestResponse(BaseModel):
@@ -107,6 +113,15 @@ def get_services(request: Request) -> Services:
     return request.app.state.services
 
 
+def cost_usd(tokens: Tokens) -> float | None:
+    """Cost of the chat model. Embeddings always run locally, so they cost nothing."""
+    if config.CHAT_PROVIDER == "ollama":
+        return 0.0
+    if config.HOSTED_PRICE_INPUT is None or config.HOSTED_PRICE_OUTPUT is None:
+        return None
+    return (tokens.input * config.HOSTED_PRICE_INPUT + tokens.output * config.HOSTED_PRICE_OUTPUT) / 1e6
+
+
 def elapsed_ms(start: float) -> int:
     return round((time.perf_counter() - start) * 1000)
 
@@ -134,6 +149,18 @@ def service_error(request: Request, exc: Exception) -> JSONResponse:
         return JSONResponse({"detail": "No documents indexed yet. Call POST /ingest first."}, 409)
     name = "Qdrant" if isinstance(exc, (ResponseHandlingException, UnexpectedResponse)) else "Ollama"
     return JSONResponse({"detail": f"{name} is not available. See GET /health."}, 503)
+
+
+@app.exception_handler(OpenAIError)  # the hosted model refuses or does not answer
+def hosted_error(request: Request, exc: OpenAIError) -> JSONResponse:
+    # Only the type and status: the provider's message can contain part of the key.
+    log.error("hosted model: %s (status %s)", type(exc).__name__, getattr(exc, "status_code", None))
+    reason = {
+        AuthenticationError: "it refused the API key. Check HOSTED_API_KEY.",
+        RateLimitError: "rate limit or credit reached.",
+    }.get(type(exc), "it is not reachable." if isinstance(exc, APIConnectionError)
+          else "it refused the request. Check HOSTED_MODEL and HOSTED_BASE_URL.")
+    return JSONResponse({"detail": f"Hosted model error: {reason}"}, 503)
 
 
 # The endpoints are plain "def": FastAPI runs them in threads, so /health still answers
@@ -218,20 +245,23 @@ def chat(body: ChatRequest, services: Services = Depends(get_services)) -> ChatR
     with services.busy:
         result = ask(services.agent, body.question, callbacks=[usage])
     counts = usage.usage_metadata.values()  # one entry per model
+    tokens = Tokens(
+        input=sum(c["input_tokens"] for c in counts),
+        output=sum(c["output_tokens"] for c in counts),
+    )
     response = ChatResponse(
         answer=result.text,
         found=result.found,
         sources=result.sources,
         tools=[ToolCall(tool=tool, input=arg) for tool, arg in result.tools],
         latency_ms=elapsed_ms(start),
-        tokens=Tokens(
-            input=sum(c["input_tokens"] for c in counts),
-            output=sum(c["output_tokens"] for c in counts),
-        ),
+        tokens=tokens,
+        model=config.CHAT_MODEL if config.CHAT_PROVIDER == "ollama" else config.HOSTED_MODEL,
+        cost_usd=cost_usd(tokens),
     )
-    log.info("chat: found=%s tools=%s sources=%d tokens=%d+%d", response.found,
+    log.info("chat: found=%s tools=%s sources=%d tokens=%d+%d cost_usd=%s", response.found,
              [t.tool for t in response.tools], len(response.sources),
-             response.tokens.input, response.tokens.output)
+             tokens.input, tokens.output, response.cost_usd)
     return response
 
 

@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 6 (interface)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload)
-- Next step: 7
+- Last finished step: 7 (hosted model option; tested only with local mode and a local stand-in, no real provider)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload), `CHAT_PROVIDER` in `.env` (local or hosted chat model, cost per request)
+- Next step: 8
 - Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
@@ -56,7 +56,7 @@ tests/
   Check: tests pass and `/docs` works.
 - [x] **6. Interface.** Streamlit chat that calls the API and shows sources, latency and tokens. File upload.
   Check: upload a file and ask about it.
-- [ ] **7. API provider option.** Let `.env` switch to a hosted model. I add the key myself. Add cost per request using prices from settings (0 for local).
+- [x] **7. API provider option.** Let `.env` switch to a hosted model. I add the key myself. Add cost per request using prices from settings (0 for local).
   Check: local mode still works. Mark hosted mode "untested" if I give no key.
 - [ ] **8. Evaluation.** About 15 questions with expected answers, drafted from my documents for me to correct. RAGAS: faithfulness, answer relevancy, context precision, context recall. One request at a time, since the GPU is small. Compare two chunk sizes.
   Check: real results saved to a file, including failures and latency.
@@ -201,3 +201,20 @@ tests/
 - An upload during a long answer waits for it to finish (same lock).
 - The page has no way to delete a document: remove it from `data/docs`, then call `/ingest`.
 - Uploads pass through the temp folder, which is on C: (almost full). Fine for small files.
+
+### 2026-12-31, step 7
+**Use a hosted model:** in `.env`, set `CHAT_PROVIDER=hosted`, `HOSTED_BASE_URL`, `HOSTED_MODEL`, `HOSTED_API_KEY` and the two prices (see `.env.example`), then restart the API. Back to local: `CHAT_PROVIDER=ollama`.
+
+**Results:** 95 unit tests pass. Local mode: `scripts.check_ui` OK (28.6 s, 2163 + 68 tokens, cost 0). **Hosted mode is UNTESTED with a real provider** (no key given). Its code was run against Ollama's OpenAI-compatible address (`http://localhost:11434/v1`, dummy key, invented prices 1 and 2): calculator and search questions both worked, tokens were counted and the cost was right. The empty page was also checked in a real browser (headless Edge screenshot).
+
+**Decisions**
+- Hosted mode uses `langchain-openai` for any OpenAI-compatible API. The agent needs JSON schema output, so the provider and model must support it. LangChain recommends its provider-specific packages for non-OpenAI providers; not used here, to keep one integration.
+- Only the chat model changes. Embeddings stay on `bge-m3`, so Qdrant and Ollama are needed in both modes.
+- `/chat` also returns `model` and `cost_usd`: 0 for local, null ("cost unknown") if a hosted price is missing. Prices are USD per million tokens and are never guessed.
+- A missing key or model stops the API at startup with a clear message. Provider errors return 503, and logs keep only the error type and status, since the message can contain part of the key.
+
+**To watch**
+- In hosted mode, questions and document excerpts leave the PC. A search question used about 2200 to 3800 input tokens here.
+- `/health` does not check the hosted model; a wrong key shows up on the first question.
+- Some providers may refuse `max_completion_tokens` (sent by the client) or `temperature=0`; reasoning models may need more than the 600 output tokens set in `make_llm`.
+- Cost ignores cached-token discounts, and failed requests are not counted.

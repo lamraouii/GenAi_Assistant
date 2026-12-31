@@ -9,7 +9,9 @@ import re
 import sys
 from dataclasses import dataclass, field
 
+from langchain_core.language_models import BaseChatModel
 from langchain_ollama import ChatOllama, OllamaEmbeddings
+from langchain_openai import ChatOpenAI
 from qdrant_client import QdrantClient
 
 from app import config
@@ -55,7 +57,23 @@ def make_embedder() -> OllamaEmbeddings:
     )
 
 
-def make_llm() -> ChatOllama:
+def make_llm() -> BaseChatModel:
+    """The chat model chosen by CHAT_PROVIDER. The rest of the code does not know which one it is."""
+    if config.CHAT_PROVIDER == "hosted":
+        missing = [n for n in ("HOSTED_MODEL", "HOSTED_API_KEY") if not getattr(config, n)]
+        if missing:
+            raise RuntimeError(f"CHAT_PROVIDER=hosted needs {' and '.join(missing)} in .env")
+        return ChatOpenAI(
+            model=config.HOSTED_MODEL,
+            base_url=config.HOSTED_BASE_URL,
+            api_key=config.HOSTED_API_KEY,
+            max_tokens=600,
+            temperature=0,
+            timeout=60,
+            max_retries=2,
+        )
+    if config.CHAT_PROVIDER != "ollama":
+        raise RuntimeError(f"CHAT_PROVIDER must be ollama or hosted, not {config.CHAT_PROVIDER!r}")
     return ChatOllama(
         model=config.CHAT_MODEL,
         base_url=config.OLLAMA_BASE_URL,

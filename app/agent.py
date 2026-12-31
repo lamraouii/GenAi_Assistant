@@ -3,7 +3,7 @@
 Run from the project root: .venv\\Scripts\\python -m app.agent "your question"
 
 The installed Qwen does not return usable tool calls, so each decision is a small JSON
-object whose shape Ollama enforces (structured output). The code then runs the tool.
+object whose shape the model server enforces (structured output). The code then runs the tool.
 Every tool result is numbered evidence, and the answer must cite it, as in retriever.py.
 """
 import logging
@@ -15,6 +15,7 @@ from typing import Annotated, Literal, TypedDict
 
 from langchain_core.exceptions import OutputParserException
 from langgraph.graph import END, START, StateGraph
+from openai import LengthFinishReasonError
 from pydantic import BaseModel, Field, ValidationError, create_model
 from qdrant_client import QdrantClient
 
@@ -137,7 +138,7 @@ def build_agent(client: QdrantClient, embedder, llm):
                 # A small model often repeats itself: ask once more without that tool.
                 log.info("repeated %s, asking again without it", decision.action)
                 decision = after_repeat[decision.action].invoke(messages)
-        except (OutputParserException, ValidationError) as exc:  # e.g. JSON cut off
+        except (OutputParserException, ValidationError, LengthFinishReasonError) as exc:  # e.g. JSON cut off
             log.warning("unreadable decision: %s", type(exc).__name__)
             decision = None
         if decision is None:
