@@ -1,0 +1,9 @@
+# Only what the image needs. This also keeps .env (the API key) and the documents out of it.
+*
+!requirements.txt
+!app
+!ui
+!.streamlit
+**/__pycache__
+**/*.pyc
+.streamlit/secrets.toml

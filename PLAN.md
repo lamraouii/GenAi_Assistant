@@ -11,9 +11,9 @@
 8. Ask before installing system software, deleting anything, or touching existing Docker containers, volumes or Qdrant collections.
 
 ## Fin wslna (where we are)
-- Last finished step: 8 (evaluation; chunks of 1000 characters kept)
-- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload), `CHAT_PROVIDER` in `.env` (local or hosted chat model, cost per request; hosted never tested with a real provider), `eval/run_eval.py` (16 questions, results in `eval/results/`)
-- Next step: 9
+- Last finished step: 9 (Docker)
+- What works now: `app/config.py` (settings from `.env`) `scripts/first_calls.py` (step 1 checks), `app/ingest.py` (3 course PDFs, 100 chunks in Qdrant collection `genai_assistant_docs`), `app/retriever.py` (search, and answers with file and page or "I don't know"), `app/agent.py` (agent that picks between search, calculator and list of documents), `app/api.py` (FastAPI: `/health`, `/ingest`, `/upload`, `/chat`), `ui/streamlit_app.py` (chat page and file upload), `CHAT_PROVIDER` in `.env` (local or hosted chat model, cost per request; hosted never tested with a real provider), `eval/run_eval.py` (16 questions, results in `eval/results/`), `docker compose up -d` (API and page in containers)
+- Next step: 10
 - Blocked by: nothing. No new model was needed for the agent
 
 ## My machine
@@ -60,7 +60,7 @@ tests/
   Check: local mode still works. Mark hosted mode "untested" if I give no key.
 - [x] **8. Evaluation.** About 15 questions with expected answers, drafted from my documents for me to correct. RAGAS: faithfulness, answer relevancy, context precision, context recall. One request at a time, since the GPU is small. Compare two chunk sizes.
   Check: real results saved to a file, including failures and latency.
-- [ ] **9. Docker.** Dockerfile and compose for API and UI, connecting to Ollama and my existing Qdrant through `host.docker.internal`.
+- [x] **9. Docker.** Dockerfile and compose for API and UI, connecting to Ollama and my existing Qdrant through `host.docker.internal`.
   Check: the app answers a question from the containers.
 - [ ] **10. README.** What it does, a diagram, how to run, real evaluation results, limits.
 
@@ -251,3 +251,19 @@ tests/
 - Two new Qdrant collections: `genai_assistant_eval_1000` and `genai_assistant_eval_400`. They can be deleted (ask first); a new run creates them again.
 
 **Ideas, not done:** make the answer follow the question's language; read formulas from the PDFs correctly.
+
+### 2026-12-31, step 9
+**Run:** Ollama running, `docker start qdrant`, then `docker compose up -d --build`. Page: `http://127.0.0.1:8501`. Logs: `docker compose logs -f api`. Stop: `docker compose down`. Do not run `python -m app.api` at the same time: same ports.
+
+**Results:** 100 unit tests pass. In the containers: `/health` ok; `/ingest` added 0 (total 100), so the index is shared with the version without Docker; a question asked through the page inside the `ui` container gave the right answer and page (49.8 s, first question after ingestion); `scripts.check_ui` against the API container uploaded a file and answered from it (20.8 s), then removed it.
+
+**Decisions**
+- One image (`genai-assistant`, about 1 GB on disk), two containers. Ollama and Qdrant stay outside, reached through `host.docker.internal`. Ollama listens on 127.0.0.1 only and Docker Desktop still reaches it; on Linux it would have to listen on another address.
+- `data/docs` is mounted, so uploads are saved in the project folder.
+- `.dockerignore` lets in only the needed files, so `.env` and the documents are not in the image. Compose passes `.env` to the API at start if it exists.
+- New setting `API_HOST` (127.0.0.1; 0.0.0.0 only in the container). Ports are published on this computer only, because there is no login. The containers do not run as root.
+- The API health check runs every 60 s and also turns "unhealthy" when Ollama or Qdrant is down.
+
+**To watch**
+- C: had only 186 MB free at the end of this step.
+- After changing code or `requirements.txt`, use `--build` again.

@@ -1,0 +1,40 @@
+# API and interface. Ollama and Qdrant stay outside, on the PC.
+# Start: docker start qdrant, then docker compose up -d --build
+name: genai-assistant
+
+services:
+  api:
+    build: .
+    image: genai-assistant
+    env_file:
+      - path: .env  # your own settings, such as the hosted model. Not copied into the image.
+        required: false
+    environment:  # these win over .env: inside a container, "localhost" is the container itself
+      API_HOST: 0.0.0.0
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      QDRANT_URL: http://host.docker.internal:6333
+      DOCS_DIR: data/docs
+    extra_hosts:
+      - host.docker.internal:host-gateway  # needed on Linux only
+    volumes:
+      - ./data/docs:/app/data/docs
+    ports:
+      - 127.0.0.1:8000:8000  # this computer only: there is no login
+    healthcheck:  # also fails when Ollama or Qdrant is not reachable
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=15)"]
+      interval: 60s
+      timeout: 20s
+      start_period: 60s
+      start_interval: 5s
+
+  ui:
+    image: genai-assistant
+    pull_policy: never  # built by the api service
+    command: python -m streamlit run ui/streamlit_app.py
+    environment:
+      API_URL: http://api:8000
+      STREAMLIT_SERVER_ADDRESS: 0.0.0.0
+    ports:
+      - 127.0.0.1:8501:8501
+    depends_on:
+      - api

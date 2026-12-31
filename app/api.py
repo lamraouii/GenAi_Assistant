@@ -269,8 +269,8 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(name)s | %(message)s")
     log.setLevel(logging.INFO)
     logging.getLogger("agent").setLevel(logging.INFO)
-    # Local only: there is no login. Our middleware already logs each request.
-    uvicorn.run(app, host="127.0.0.1", port=8000, access_log=False)
+    # Local only by default: there is no login. Our middleware already logs each request.
+    uvicorn.run(app, host=config.API_HOST, port=8000, access_log=False)
 
 
 if __name__ == "__main__":
